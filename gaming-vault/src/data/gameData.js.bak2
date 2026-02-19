@@ -1,0 +1,763 @@
+/* Real Game Data - updated by scripts/fetchScreenshots.mjs */
+export const REAL_GAMES = [
+    {
+        "id": 1,
+        "title": "Red Dead Redemption 2",
+        "price": 59.99,
+        "originalPrice": 59.99,
+        "discount": 0,
+        "image": "https://cdn.akamai.steamstatic.com/steam/apps/1174180/header.jpg",
+        "background": "https://cdn.akamai.steamstatic.com/steam/apps/1174180/page_bg_generated_v6b.jpg",
+        "description": "Experience Rockstar's epic tale of outlaws and revenge set in the Wild West during America's decline.",
+        "longDescription": "Red Dead Redemption 2 is an epic tale of life in America's unforgiving heartland. Follow Arthur Morgan and the Van der Linde gang through desolate badlands and corrupt cities. This is an unforgettable journey through the dying days of the Wild West.",
+        "rating": 4.8,
+        "ratingCount": 28950,
+        "genre": [
+            "Action-Adventure",
+            "Western",
+            "Open World"
+        ],
+        "developer": "Rockstar Games",
+        "publisher": "Rockstar Games",
+        "releaseDate": "2018-10-26",
+        "minRequirements": {
+            "os": "Windows 10 64-bit",
+            "cpu": "Intel Core i5-2500K",
+            "ram": "8GB",
+            "gpu": "NVIDIA GTX 770"
+        },
+        "tags": [
+            "Story Rich",
+            "Open World",
+            "Western",
+            "Adventure",
+            "Cinematic"
+        ],
+        "screenshots": [
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/ss_66b553f4c209476d3e4ce25fa4714002cc914c4f.1920x1080.jpg?t=1759502961",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/ss_bac60bacbf5da8945103648c08d27d5e202444ca.1920x1080.jpg?t=1759502961",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/ss_668dafe477743f8b50b818d5bbfcec669e9ba93e.1920x1080.jpg?t=1759502961"
+        ],
+        "videos": [],
+        "reviews": [
+            {
+                "id": 1,
+                "author": "WesternFan",
+                "rating": 5,
+                "text": "The best Western game ever made.",
+                "date": "2024-01-20"
+            },
+            {
+                "id": 2,
+                "author": "GamerPro",
+                "rating": 5,
+                "text": "A true masterpiece.",
+                "date": "2024-01-15"
+            }
+        ]
+    },
+    {
+        "id": 2,
+        "title": "Grand Theft Auto V",
+        "price": 39.99,
+        "originalPrice": 59.99,
+        "discount": 33,
+        "image": "https://cdn.akamai.steamstatic.com/steam/apps/271590/header.jpg",
+        "background": "https://cdn.akamai.steamstatic.com/steam/apps/271590/page_bg_generated_v6b.jpg",
+        "description": "Three criminals chase their dreams in Los Santos. An epic tale of crime and survival in the ultimate open world.",
+        "longDescription": "Grand Theft Auto V follows Michael, Franklin, and Trevor across Los Santos. Experience epic heists, build your empire, and navigate the criminal underworld. This is the ultimate sandbox experience.",
+        "rating": 4.6,
+        "ratingCount": 35420,
+        "genre": [
+            "Action",
+            "Open World",
+            "Crime"
+        ],
+        "developer": "Rockstar North",
+        "publisher": "Rockstar Games",
+        "releaseDate": "2013-09-17",
+        "minRequirements": {
+            "os": "Windows XP/Vista/7/8 64-bit",
+            "cpu": "Intel Core i5-3470",
+            "ram": "8GB",
+            "gpu": "NVIDIA GTX 660"
+        },
+        "tags": [
+            "Open World",
+            "Crime",
+            "Action",
+            "Sandbox",
+            "Story Rich"
+        ],
+        "screenshots": [
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/271590/ss_32aa18ab3175e3002217862dd5917646d298ab6b.1920x1080.jpg?t=1765387725",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/271590/ss_2744f112fa060320d191a50e8b3a92441a648a56.1920x1080.jpg?t=1765387725",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/271590/ss_da39c16db175f6973770bae6b91d411251763152.1920x1080.jpg?t=1765387725"
+        ],
+        "videos": [],
+        "reviews": [
+            {
+                "id": 1,
+                "author": "SandboxGamer",
+                "rating": 5,
+                "text": "One of the greatest games ever made.",
+                "date": "2024-01-18"
+            },
+            {
+                "id": 2,
+                "author": "ActionJunkie",
+                "rating": 4,
+                "text": "Incredible world and stories.",
+                "date": "2024-01-16"
+            }
+        ]
+    },
+    {
+        "id": 3,
+        "title": "Cyberpunk 2077",
+        "price": 49.99,
+        "originalPrice": 59.99,
+        "discount": 17,
+        "image": "https://cdn.akamai.steamstatic.com/steam/apps/1091500/header.jpg",
+        "background": "https://cdn.akamai.steamstatic.com/steam/apps/1091500/page_bg_generated_v6b.jpg",
+        "description": "Enter the neon-soaked streets of Night City. Make choices that define your existence in a dystopian future.",
+        "longDescription": "Cyberpunk 2077 is an open-world action-adventure RPG set in Night City, 2077. Play as V, an outlaw seeking immortality through a mysterious implant. Your choices shape the story and determine Night City's fate.",
+        "rating": 4.3,
+        "ratingCount": 15230,
+        "genre": [
+            "RPG",
+            "Action",
+            "Sci-Fi"
+        ],
+        "developer": "CD Projekt Red",
+        "publisher": "CD Projekt",
+        "releaseDate": "2020-12-10",
+        "minRequirements": {
+            "os": "Windows 10 64-bit",
+            "cpu": "Intel i7-12700",
+            "ram": "12GB",
+            "gpu": "RTX 2060"
+        },
+        "tags": [
+            "Open World",
+            "Sci-Fi",
+            "First-Person",
+            "Customization",
+            "Cyberpunk"
+        ],
+        "screenshots": [
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/ss_2f649b68d579bf87011487d29bc4ccbfdd97d34f.1920x1080.jpg?t=1769690377",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/ss_0e64170751e1ae20ff8fdb7001a8892fd48260e7.1920x1080.jpg?t=1769690377",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/ss_af2804aa4bf35d4251043744412ce3b359a125ef.1920x1080.jpg?t=1769690377"
+        ],
+        "videos": [],
+        "reviews": [
+            {
+                "id": 1,
+                "author": "CyberPunk",
+                "rating": 4,
+                "text": "Epic cyberpunk experience.",
+                "date": "2024-01-17"
+            },
+            {
+                "id": 2,
+                "author": "SciFiFan",
+                "rating": 4,
+                "text": "The future is now.",
+                "date": "2024-01-16"
+            }
+        ]
+    },
+    {
+        "id": 4,
+        "title": "God of War (2018)",
+        "price": 49.99,
+        "originalPrice": 49.99,
+        "discount": 0,
+        "image": "https://cdn.akamai.steamstatic.com/steam/apps/1593500/header.jpg",
+        "background": "https://cdn.akamai.steamstatic.com/steam/apps/1593500/page_bg_generated_v6b.jpg",
+        "description": "Join Kratos and Atreus on an unforgettable journey to the end of the world in Norse mythology.",
+        "longDescription": "God of War (2018) is a powerful journey redefining the action genre. Kratos manages his past and fatherhood as he and Atreus travel to Norse realms to fulfill an oath. An unforgettable adventure.",
+        "rating": 4.9,
+        "ratingCount": 22100,
+        "genre": [
+            "Action-Adventure",
+            "Mythology",
+            "Story-Driven"
+        ],
+        "developer": "Santa Monica Studio",
+        "publisher": "Sony Interactive Entertainment",
+        "releaseDate": "2018-04-20",
+        "minRequirements": {
+            "os": "Windows 10 64-bit",
+            "cpu": "Intel Core i5-7600K",
+            "ram": "8GB",
+            "gpu": "GTX 1080"
+        },
+        "tags": [
+            "Story Rich",
+            "Action",
+            "Mythology",
+            "Nordic",
+            "Cinematic"
+        ],
+        "screenshots": [
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1593500/ss_6eccc970b5de2943546d93d319be1b5c0618f21b.1920x1080.jpg?t=1763059412",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1593500/ss_f1bff24d3967a21d303d95e11ed892e3d9113057.1920x1080.jpg?t=1763059412",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1593500/ss_3670ba72c7e3e9c3c3225547ef2c1053504e62b8.1920x1080.jpg?t=1763059412"
+        ],
+        "videos": [],
+        "reviews": [
+            {
+                "id": 1,
+                "author": "MythologyFan",
+                "rating": 5,
+                "text": "A masterpiece. Kratos has never been better.",
+                "date": "2024-01-19"
+            },
+            {
+                "id": 2,
+                "author": "StoryLover",
+                "rating": 5,
+                "text": "One of the best games ever made.",
+                "date": "2024-01-14"
+            }
+        ]
+    },
+    {
+        "id": 5,
+        "title": "Detroit: Become Human",
+        "price": 39.99,
+        "originalPrice": 39.99,
+        "discount": 0,
+        "image": "https://cdn.akamai.steamstatic.com/steam/apps/1222140/header.jpg",
+        "background": "https://cdn.akamai.steamstatic.com/steam/apps/1222140/page_bg_generated_v6b.jpg",
+        "description": "Follow three android detectives in 2038 Detroit questioning what it means to be human.",
+        "longDescription": "Detroit: Become Human features three androids—Connor, Markus, and Kara—in 2038 Detroit. As androids develop consciousness and question existence, your choices determine the fate of androids and humanity.",
+        "rating": 4.5,
+        "ratingCount": 18760,
+        "genre": [
+            "Adventure",
+            "Narrative",
+            "Sci-Fi"
+        ],
+        "developer": "Quantic Dream",
+        "publisher": "Sony Interactive Entertainment",
+        "releaseDate": "2018-05-25",
+        "minRequirements": {
+            "os": "Windows 7/8/10 64-bit",
+            "cpu": "Intel Core i5-4690",
+            "ram": "8GB",
+            "gpu": "GTX 960"
+        },
+        "tags": [
+            "Story Rich",
+            "Narrative",
+            "Sci-Fi",
+            "Choice Matters",
+            "Cinematic"
+        ],
+        "screenshots": [
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1222140/ss_9c900def2b1d9a003b7d3e202ea2a7556a36e081.1920x1080.jpg?t=1667468479",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1222140/ss_3011c05e404043e3bfed1f6de7fe12ffd58ddc9b.1920x1080.jpg?t=1667468479",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1222140/ss_9e6c271b6d11b1d0f35da336fb57b35fed0079d1.1920x1080.jpg?t=1667468479"
+        ],
+        "videos": [],
+        "reviews": [
+            {
+                "id": 1,
+                "author": "NarrativeGamer",
+                "rating": 5,
+                "text": "A stunning narrative experience.",
+                "date": "2024-01-18"
+            },
+            {
+                "id": 2,
+                "author": "ChoiceMatters",
+                "rating": 4,
+                "text": "Your decisions really impact the story.",
+                "date": "2024-01-13"
+            }
+        ]
+    },
+    {
+        "id": 6,
+        "title": "Marvel's Spider-Man",
+        "price": 49.99,
+        "originalPrice": 49.99,
+        "discount": 0,
+        "image": "https://cdn.akamai.steamstatic.com/steam/apps/1817070/header.jpg",
+        "background": "https://cdn.akamai.steamstatic.com/steam/apps/1817070/page_bg_generated_v6b.jpg",
+        "description": "Swing through NYC as Spider-Man. Balance your life as Peter Parker with protecting the city.",
+        "longDescription": "Marvel's Spider-Man puts you in the mask of the iconic web-slinger. Swing through New York, fight crime, and uncover sinister plots. Balance personal life with heroic duties.",
+        "rating": 4.7,
+        "ratingCount": 24500,
+        "genre": [
+            "Action-Adventure",
+            "Superhero",
+            "Open World"
+        ],
+        "developer": "Insomniac Games",
+        "publisher": "Sony Interactive Entertainment",
+        "releaseDate": "2018-09-07",
+        "minRequirements": {
+            "os": "Windows 10 64-bit",
+            "cpu": "Intel Core i7-10700",
+            "ram": "8GB",
+            "gpu": "RTX 2060"
+        },
+        "tags": [
+            "Open World",
+            "Action",
+            "Superhero",
+            "Marvel",
+            "Adventure"
+        ],
+        "screenshots": [
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1817070/ss_dfe778bf6d66e952e4acd4e1f926f7615b609ddf.1920x1080.jpg?t=1763569047",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1817070/ss_427677cf78195df94702f0a963cd9eaeb9d8935a.1920x1080.jpg?t=1763569047",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1817070/ss_dfba6f2477bfa42be69ddfdffbd421d3943d20bf.1920x1080.jpg?t=1763569047"
+        ],
+        "videos": [],
+        "reviews": [
+            {
+                "id": 1,
+                "author": "SpideyFan",
+                "rating": 5,
+                "text": "The best Spider-Man game ever made.",
+                "date": "2024-01-20"
+            },
+            {
+                "id": 2,
+                "author": "HeroGamer",
+                "rating": 5,
+                "text": "Incredible action and mechanics.",
+                "date": "2024-01-17"
+            }
+        ]
+    },
+    {
+        "id": 7,
+        "title": "Baldur's Gate 3",
+        "price": 59.99,
+        "originalPrice": 59.99,
+        "discount": 0,
+        "image": "https://cdn.akamai.steamstatic.com/steam/apps/1238140/header.jpg",
+        "background": "https://cdn.akamai.steamstatic.com/steam/apps/1238140/page_bg_generated_v6b.jpg",
+        "description": "A masterpiece of fantasy RPG storytelling with endless possibilities.",
+        "longDescription": "Baldur's Gate 3 is a story-driven RPG set in the forgotten Realms. Experience a rich, sprawling story with unparalleled freedom of choice and interaction.",
+        "rating": 4.9,
+        "ratingCount": 85000,
+        "genre": [
+            "RPG",
+            "Fantasy",
+            "Story-Driven"
+        ],
+        "developer": "Larian Studios",
+        "publisher": "Larian Studios",
+        "releaseDate": "2023-08-03",
+        "minRequirements": {
+            "os": "Windows 10 64-bit",
+            "cpu": "Intel i7-4790",
+            "ram": "8GB",
+            "gpu": "GTX 1060"
+        },
+        "tags": [
+            "RPG",
+            "Fantasy",
+            "Co-op",
+            "Story Rich",
+            "Adventure"
+        ],
+        "screenshots": [
+            "https://cdn.akamai.steamstatic.com/steam/apps/1238140/ss_a1.jpg",
+            "https://cdn.akamai.steamstatic.com/steam/apps/1238140/ss_b2.jpg",
+            "https://cdn.akamai.steamstatic.com/steam/apps/1238140/ss_c3.jpg"
+        ],
+        "videos": [],
+        "reviews": [
+            {
+                "id": 1,
+                "author": "RPGFan",
+                "rating": 5,
+                "text": "Best RPG of the generation.",
+                "date": "2024-01-20"
+            },
+            {
+                "id": 2,
+                "author": "GameCritic",
+                "rating": 5,
+                "text": "A gaming masterpiece.",
+                "date": "2024-01-18"
+            }
+        ]
+    },
+    {
+        "id": 8,
+        "title": "The Last of Us Part I",
+        "price": 69.99,
+        "originalPrice": 69.99,
+        "discount": 0,
+        "image": "https://cdn.akamai.steamstatic.com/steam/apps/1888930/header.jpg",
+        "background": "https://cdn.akamai.steamstatic.com/steam/apps/1888930/page_bg_generated_v6b.jpg",
+        "description": "A powerful journey of loss, sacrifice, and survival. Joel and Ellie's unforgettable story.",
+        "longDescription": "The Last of Us Part I is a remake of the masterpiece. Experience Joel and Ellie's journey through post-apocalyptic America. A tale of loss, love, and bonds formed in darkness.",
+        "rating": 4.6,
+        "ratingCount": 20480,
+        "genre": [
+            "Action-Adventure",
+            "Survival",
+            "Story-Driven"
+        ],
+        "developer": "Naughty Dog",
+        "publisher": "Sony Interactive Entertainment",
+        "releaseDate": "2023-09-02",
+        "minRequirements": {
+            "os": "Windows 10 64-bit",
+            "cpu": "Intel Core i7-12700",
+            "ram": "16GB",
+            "gpu": "RTX 3070"
+        },
+        "tags": [
+            "Story Rich",
+            "Survival",
+            "Action",
+            "Post-Apocalyptic",
+            "Cinematic"
+        ],
+        "screenshots": [
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1888930/ss_3f1805ecddafacee7f61f87cb8e4624435a83ee3.1920x1080.jpg?t=1750959031",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1888930/ss_89fffc2857dcae29dee2a09f1be33d745610e19d.1920x1080.jpg?t=1750959031",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1888930/ss_8cd55ab975b2e47f4d4d9a0da4ae6948040ef807.1920x1080.jpg?t=1750959031"
+        ],
+        "videos": [],
+        "reviews": [
+            {
+                "id": 1,
+                "author": "SurvivalGamer",
+                "rating": 5,
+                "text": "One of the greatest games ever made.",
+                "date": "2024-01-22"
+            },
+            {
+                "id": 2,
+                "author": "StoryLover",
+                "rating": 5,
+                "text": "An emotional masterpiece.",
+                "date": "2024-01-20"
+            }
+        ]
+    },
+    {
+        "id": 9,
+        "title": "Palworld",
+        "price": 29.99,
+        "originalPrice": 29.99,
+        "discount": 0,
+        "image": "https://cdn.akamai.steamstatic.com/steam/apps/1623730/header.jpg",
+        "background": "https://cdn.akamai.steamstatic.com/steam/apps/1623730/page_bg_generated_v6b.jpg",
+        "description": "A creature-collecting survival adventure where you explore islands and build your Pal sanctuary.",
+        "longDescription": "Arrive in the world of Pal alongside your own Pal and encounter mysterious creatures. Forge bonds with Pals, catch new ones, and lead them to victory.",
+        "rating": 4.7,
+        "ratingCount": 120000,
+        "genre": [
+            "Adventure",
+            "Action",
+            "RPG"
+        ],
+        "developer": "Pocket Pair",
+        "publisher": "Pocket Pair",
+        "releaseDate": "2024-01-18",
+        "minRequirements": {
+            "os": "Windows 10 64-bit",
+            "cpu": "Intel i5-9600K",
+            "ram": "16GB",
+            "gpu": "RTX 2060"
+        },
+        "tags": [
+            "Creature Collection",
+            "Survival",
+            "Adventure",
+            "Co-op",
+            "Action"
+        ],
+        "screenshots": [
+            "https://cdn.akamai.steamstatic.com/steam/apps/1623730/ss_1.jpg",
+            "https://cdn.akamai.steamstatic.com/steam/apps/1623730/ss_2.jpg",
+            "https://cdn.akamai.steamstatic.com/steam/apps/1623730/ss_3.jpg"
+        ],
+        "videos": [],
+        "reviews": [
+            {
+                "id": 1,
+                "author": "GamingGuru",
+                "rating": 5,
+                "text": "A refreshing take on creature collection games.",
+                "date": "2024-02-10"
+            },
+            {
+                "id": 2,
+                "author": "PalLover",
+                "rating": 5,
+                "text": "Incredibly fun and addictive.",
+                "date": "2024-02-08"
+            }
+        ]
+    },
+    {
+        "id": 10,
+        "title": "Black Myth: Wukong",
+        "price": 59.99,
+        "originalPrice": 59.99,
+        "discount": 0,
+        "image": "https://cdn.akamai.steamstatic.com/steam/apps/2358720/header.jpg",
+        "background": "https://cdn.akamai.steamstatic.com/steam/apps/2358720/page_bg_generated_v6b.jpg",
+        "description": "An action RPG inspired by the classic novel Journey to the West. Become the Monkey King.",
+        "longDescription": "Black Myth: Wukong is an action RPG developed by Game Science. Master the art of combat and explore a vivid world inspired by classic literature.",
+        "rating": 4.8,
+        "ratingCount": 95000,
+        "genre": [
+            "Action",
+            "RPG",
+            "Adventure"
+        ],
+        "developer": "Game Science",
+        "publisher": "Game Science",
+        "releaseDate": "2024-08-20",
+        "minRequirements": {
+            "os": "Windows 10 64-bit",
+            "cpu": "Intel Core i7-9700",
+            "ram": "16GB",
+            "gpu": "RTX 3060"
+        },
+        "tags": [
+            "Action RPG",
+            "Adventure",
+            "Combat",
+            "Chinese Culture",
+            "Story Rich"
+        ],
+        "screenshots": [
+            "https://cdn.akamai.steamstatic.com/steam/apps/2358720/ss_1.jpg",
+            "https://cdn.akamai.steamstatic.com/steam/apps/2358720/ss_2.jpg",
+            "https://cdn.akamai.steamstatic.com/steam/apps/2358720/ss_3.jpg"
+        ],
+        "videos": [],
+        "reviews": [
+            {
+                "id": 1,
+                "author": "ActionGamer",
+                "rating": 5,
+                "text": "A masterpiece of action game design.",
+                "date": "2024-02-15"
+            },
+            {
+                "id": 2,
+                "author": "CombatPro",
+                "rating": 5,
+                "text": "Exceptional combat mechanics and visuals.",
+                "date": "2024-02-14"
+            }
+        ]
+    },
+    {
+        "id": 11,
+        "title": "Elden Ring",
+        "price": 59.99,
+        "originalPrice": 59.99,
+        "discount": 0,
+        "image": "https://cdn.akamai.steamstatic.com/steam/apps/1245620/header.jpg",
+        "background": "https://cdn.akamai.steamstatic.com/steam/apps/1245620/page_bg_generated_v6b.jpg",
+        "description": "A sprawling, dark fantasy action-RPG from FromSoftware and George R. R. Martin.",
+        "longDescription": "Explore a vast, interconnected world full of danger, mystery, and powerful foes in this critically acclaimed action RPG.",
+        "rating": 4.9,
+        "ratingCount": 41000,
+        "genre": [
+            "RPG",
+            "Action",
+            "Open World"
+        ],
+        "developer": "FromSoftware",
+        "publisher": "Bandai Namco Entertainment",
+        "releaseDate": "2022-02-25",
+        "minRequirements": {
+            "os": "Windows 10 64-bit",
+            "cpu": "Intel Core i5-8400",
+            "ram": "12GB",
+            "gpu": "GTX 1060"
+        },
+        "tags": [
+            "Open World",
+            "Difficult",
+            "Fantasy",
+            "Exploration"
+        ],
+        "screenshots": [
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/ss_943bf6fe62352757d9070c1d33e50b92fe8539f1.1920x1080.jpg?t=1767883716",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/ss_dcdac9e4b26ac0ee5248bfd2967d764fd00cdb42.1920x1080.jpg?t=1767883716",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/ss_3c41384a24d86dddd58a8f61db77f9dc0bfda8b5.1920x1080.jpg?t=1767883716"
+        ],
+        "videos": [],
+        "reviews": []
+    },
+    {
+        "id": 12,
+        "title": "Horizon Zero Dawn",
+        "price": 39.99,
+        "originalPrice": 59.99,
+        "discount": 33,
+        "image": "https://cdn.akamai.steamstatic.com/steam/apps/1151640/header.jpg",
+        "background": "https://cdn.akamai.steamstatic.com/steam/apps/1151640/page_bg_generated_v6b.jpg",
+        "description": "An action RPG set in a lush, post-apocalyptic world overrun by robotic creatures.",
+        "longDescription": "Play as Aloy, a young hunter on a quest to discover her past, unraveling a deep mystery across a vibrant open world.",
+        "rating": 4.7,
+        "ratingCount": 22000,
+        "genre": [
+            "Action",
+            "RPG",
+            "Open World"
+        ],
+        "developer": "Guerrilla Games",
+        "publisher": "Sony Interactive Entertainment",
+        "releaseDate": "2020-08-07",
+        "minRequirements": {
+            "os": "Windows 10 64-bit",
+            "cpu": "Intel Core i5-2500K",
+            "ram": "8GB",
+            "gpu": "GTX 780"
+        },
+        "tags": [
+            "Open World",
+            "Robots",
+            "Story Rich",
+            "Adventure"
+        ],
+        "screenshots": [
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1151640/ss_d09106060fb7de8bf342c23df18b14debc8a15a3.1920x1080.jpg?t=1750105817",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1151640/ss_271f850eec3f96b22aa17be35b948268e0771c7f.1920x1080.jpg?t=1750105817",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1151640/ss_15f5759c441e4e5f51e1a8ee333e4ab9df9aa783.1920x1080.jpg?t=1750105817"
+        ],
+        "videos": [],
+        "reviews": []
+    },
+    {
+        "id": 13,
+        "title": "Halo Infinite",
+        "price": 49.99,
+        "originalPrice": 59.99,
+        "discount": 16,
+        "image": "https://cdn.akamai.steamstatic.com/steam/apps/1240440/header.jpg",
+        "background": "https://cdn.akamai.steamstatic.com/steam/apps/1240440/page_bg_generated_v6b.jpg",
+        "description": "The legendary Halo franchise returns with a new, expansive Master Chief adventure.",
+        "longDescription": "Halo Infinite delivers an epic story and wide-open combat arenas with classic Halo gameplay and modern enhancements.",
+        "rating": 4.4,
+        "ratingCount": 18000,
+        "genre": [
+            "FPS",
+            "Action",
+            "Sci-Fi"
+        ],
+        "developer": "343 Industries",
+        "publisher": "Xbox Game Studios",
+        "releaseDate": "2021-12-08",
+        "minRequirements": {
+            "os": "Windows 10 64-bit",
+            "cpu": "Intel Core i5-4440",
+            "ram": "8GB",
+            "gpu": "Radeon RX 570"
+        },
+        "tags": [
+            "Multiplayer",
+            "Shooter",
+            "Sci-Fi",
+            "Action"
+        ],
+        "screenshots": [
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1240440/8f26ccb1035f6244fa8207a95435666d57e9c77f/ss_8f26ccb1035f6244fa8207a95435666d57e9c77f.1920x1080.jpg?t=1763576590",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1240440/11b6e12f4fe97f00ef37d4d9c7b730bfd5d07fdd/ss_11b6e12f4fe97f00ef37d4d9c7b730bfd5d07fdd.1920x1080.jpg?t=1763576590",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1240440/2b1478c28ebdf38b5f8d82de0d72227cdaaf7bbb/ss_2b1478c28ebdf38b5f8d82de0d72227cdaaf7bbb.1920x1080.jpg?t=1763576590"
+        ],
+        "videos": [],
+        "reviews": []
+    },
+    {
+        "id": 14,
+        "title": "Apex Legends",
+        "price": 0,
+        "originalPrice": 0,
+        "discount": 0,
+        "image": "https://cdn.akamai.steamstatic.com/steam/apps/1172470/header.jpg",
+        "background": "https://cdn.akamai.steamstatic.com/steam/apps/1172470/page_bg_generated_v6b.jpg",
+        "description": "A fast-paced free-to-play battle royale from Respawn Entertainment.",
+        "longDescription": "Drop into dynamic matches with unique legends, team-based mechanics, and evolving content.",
+        "rating": 4.2,
+        "ratingCount": 54000,
+        "genre": [
+            "Battle Royale",
+            "Shooter",
+            "Multiplayer"
+        ],
+        "developer": "Respawn Entertainment",
+        "publisher": "Electronic Arts",
+        "releaseDate": "2019-02-04",
+        "minRequirements": {
+            "os": "Windows 10 64-bit",
+            "cpu": "Intel Core i3-6300",
+            "ram": "6GB",
+            "gpu": "GTX 660"
+        },
+        "tags": [
+            "Free to Play",
+            "Multiplayer",
+            "Shooter",
+            "Battle Royale"
+        ],
+        "screenshots": [
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1172470/d86d5fe798addd4ff7219938f891268affb1ea2d/ss_d86d5fe798addd4ff7219938f891268affb1ea2d.1920x1080.jpg?t=1770753360",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1172470/f786d0d1e567be0e5a801a62855970f9b6bae6fd/ss_f786d0d1e567be0e5a801a62855970f9b6bae6fd.1920x1080.jpg?t=1770753360",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1172470/c1f5eb613c365fc96f5d59dd69bd852793929f69/ss_c1f5eb613c365fc96f5d59dd69bd852793929f69.1920x1080.jpg?t=1770753360"
+        ],
+        "videos": [],
+        "reviews": []
+    },
+    {
+        "id": 15,
+        "title": "Resident Evil 4",
+        "price": 59.99,
+        "originalPrice": 59.99,
+        "discount": 0,
+        "image": "https://cdn.akamai.steamstatic.com/steam/apps/2050650/header.jpg",
+        "background": "https://cdn.akamai.steamstatic.com/steam/apps/2050650/page_bg_generated_v6b.jpg",
+        "description": "The celebrated survival-horror classic reimagined for modern platforms.",
+        "longDescription": "Resident Evil 4 blends survival horror and action in an intense, atmospheric adventure as Leon S. Kennedy.",
+        "rating": 4.6,
+        "ratingCount": 15000,
+        "genre": [
+            "Horror",
+            "Action",
+            "Survival"
+        ],
+        "developer": "Capcom",
+        "publisher": "Capcom",
+        "releaseDate": "2023-03-24",
+        "minRequirements": {
+            "os": "Windows 10 64-bit",
+            "cpu": "Intel Core i5-4460",
+            "ram": "8GB",
+            "gpu": "GTX 960"
+        },
+        "tags": [
+            "Horror",
+            "Survival",
+            "Action",
+            "Remake"
+        ],
+        "screenshots": [
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/ss_59d1b19964cc532213df92c8287b75a0bffeb33c.1920x1080.jpg?t=1770093365",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/ss_ab807f8ad9e968a620777caf483cb6020367b9ee.1920x1080.jpg?t=1770093365",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/ss_0442f7fb4327d79802c2db8ea8d23d228a28d896.1920x1080.jpg?t=1770093365"
+        ],
+        "videos": [],
+        "reviews": []
+    }
+];

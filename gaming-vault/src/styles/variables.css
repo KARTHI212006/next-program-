@@ -1,0 +1,39 @@
+:root {
+  /* Colors - Cyber/Dark Theme */
+  --bg-primary: #0f1014;
+  --bg-secondary: #1a1c23;
+  --bg-tertiary: #252836;
+  
+  --accent-primary: #00f0ff; /* Cyber Blue */
+  --accent-secondary: #7000ff; /* Neon Purple */
+  --accent-hover: #008c99;
+
+  --text-primary: #ffffff;
+  --text-secondary: #a0a0a0;
+  --text-muted: #666666;
+
+  --gradient-main: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  
+  /* Glassmorphism */
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-blur: blur(12px);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+
+  /* Spacing */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 2rem;
+  --space-lg: 4rem;
+  --space-xl: 8rem;
+
+  /* Transitions */
+  --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Dark Mode Default */
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
