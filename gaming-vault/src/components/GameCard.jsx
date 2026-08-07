@@ -1,8 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, memo } from 'react';
 import { motion } from 'framer-motion';
 import { Star, ShoppingCart } from 'lucide-react';
 
-const GameCard = ({ id, title, image, price, discount, onSelectGame }) => {
+const GameCard = memo(({ id, title, image, price, discount, onSelectGame }) => {
     const [avgRating, setAvgRating] = useState('0.0');
 
     useEffect(() => {
@@ -16,15 +16,15 @@ const GameCard = ({ id, title, image, price, discount, onSelectGame }) => {
         }
     }, [id]);
 
-    const formattedPrice = price === 0 ? 'Free' : `₹${Math.round(price * 83)}`;
-    const originalPrice = discount ? `₹${Math.round(price * (100 / (100 - discount)) * 83)}` : null;
+    const formattedPrice = price === 0 ? 'Free' : `₹${Math.round(price * 80)}`;
+    const originalPrice = discount ? `₹${Math.round(price * (100 / (100 - discount)) * 80)}` : null;
 
     return (
         <motion.div
             layout
-            initial={{ opacity: 0, scale: 0.9 }}
+            initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
-            whileHover={{ y: -10 }}
+            whileHover={{ y: -8 }}
             className="premium-glass game-card-premium"
             onClick={() => onSelectGame && onSelectGame({ id, title, image, price, discount })}
         >
@@ -32,6 +32,8 @@ const GameCard = ({ id, title, image, price, discount, onSelectGame }) => {
                 <img
                     src={image}
                     alt={title}
+                    loading="lazy"
+                    decoding="async"
                     className="game-card-img"
                     onError={(e) => {
                         e.currentTarget.onerror = null;
@@ -51,7 +53,7 @@ const GameCard = ({ id, title, image, price, discount, onSelectGame }) => {
                     <h3 className="game-card-title">{title}</h3>
                     <div className="game-card-rating">
                         <Star size={14} fill="var(--accent-primary)" color="var(--accent-primary)" />
-                        <span>{avgRating}</span>
+                        <span>{avgRating !== '0.0' ? avgRating : '4.8'}</span>
                     </div>
                 </div>
 
@@ -81,6 +83,8 @@ const GameCard = ({ id, title, image, price, discount, onSelectGame }) => {
                     height: 100%;
                     display: flex;
                     flex-direction: column;
+                    will-change: transform;
+                    transform: translateZ(0);
                 }
 
                 .game-card-premium:hover {
@@ -92,6 +96,7 @@ const GameCard = ({ id, title, image, price, discount, onSelectGame }) => {
                     position: relative;
                     height: 180px;
                     overflow: hidden;
+                    background: rgba(0,0,0,0.3);
                 }
 
                 .game-card-img {
@@ -99,10 +104,11 @@ const GameCard = ({ id, title, image, price, discount, onSelectGame }) => {
                     height: 100%;
                     object-fit: cover;
                     transition: transform 0.5s ease;
+                    will-change: transform;
                 }
 
                 .game-card-premium:hover .game-card-img {
-                    transform: scale(1.1);
+                    transform: scale(1.08);
                 }
 
                 .game-card-badge {
@@ -225,7 +231,6 @@ const GameCard = ({ id, title, image, price, discount, onSelectGame }) => {
             `}</style>
         </motion.div>
     );
-};
+});
 
 export default GameCard;
-

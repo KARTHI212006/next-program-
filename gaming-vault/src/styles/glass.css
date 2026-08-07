@@ -5,6 +5,8 @@
     border: 1px solid rgba(255, 255, 255, 0.08);
     box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
     border-radius: 16px;
+    will-change: transform, opacity;
+    transform: translateZ(0);
 }
 
 .premium-glass {
@@ -14,6 +16,8 @@
     border: 1px solid rgba(255, 255, 255, 0.1);
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), inset 0 0 20px rgba(255, 255, 255, 0.02);
     border-radius: 20px;
+    will-change: transform, opacity;
+    transform: translateZ(0);
 }
 
 .glow-border {
@@ -30,6 +34,8 @@
     border: 1px solid var(--glass-border);
     border-radius: 12px;
     transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform;
+    transform: translateZ(0);
 }
 
 .glass-card:hover {
@@ -57,6 +63,7 @@
     justify-content: center;
     gap: 8px;
     box-shadow: 0 4px 15px rgba(0, 240, 255, 0.2);
+    will-change: transform;
 }
 
 .btn-primary:hover {
