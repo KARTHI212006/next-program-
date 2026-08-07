@@ -1,39 +1,77 @@
 import React, { useState, useEffect } from 'react';
-import { getUserRewards } from '../services/rewardService';
+import { useAuth } from '../context/AuthContext';
+import { getUserRewards, addCoins } from '../services/rewardService';
 import { getLibrary } from '../services/gameService';
-import { Trophy, Coins, Zap, ShieldCheck, Download, Gamepad2, ShoppingBag, Award, Star } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { User, Trophy, Coins, Zap, ShieldCheck, Download, Gamepad2, ShoppingBag, Award, Star, Edit3, Check, FileText, Sparkles, Copy, Key } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
 
 const ProfileDashboard = () => {
+    const { user } = useAuth();
     const [rewards, setRewards] = useState(getUserRewards());
     const [library, setLibrary] = useState([]);
     const [activeTab, setActiveTab] = useState('badges'); // 'badges' | 'library' | 'history'
+    const [isEditing, setIsEditing] = useState(false);
+    const [displayName, setDisplayName] = useState('');
+    const [avatarUrl, setAvatarUrl] = useState('');
+    const [copiedId, setCopiedId] = useState(false);
+
+    // Dynamic User Identification
+    const userId = user?.id || 'nxt-gamer-7749';
+    const userEmail = user?.email || 'gamer@nxtstore.com';
+    const initialName = user?.user_metadata?.username || user?.username || 'ProGamerX';
+    const initialAvatar = user?.user_metadata?.avatar_url || 'https://images.unsplash.com/photo-1566492031773-4f4e44671857?w=150&auto=format&fit=crop&q=80';
 
     useEffect(() => {
         getLibrary().then(setLibrary);
         setRewards(getUserRewards());
-    }, []);
+        setDisplayName(initialName);
+        setAvatarUrl(initialAvatar);
+    }, [user]);
+
+    const handleSaveProfile = () => {
+        const updatedUser = {
+            ...user,
+            username: displayName,
+            user_metadata: { ...(user?.user_metadata || {}), username: displayName, avatar_url: avatarUrl }
+        };
+        localStorage.setItem('gaming-vault-current-user', JSON.stringify(updatedUser));
+        setIsEditing(false);
+        alert('Profile details updated successfully!');
+    };
+
+    const handleCopyId = () => {
+        navigator.clipboard.writeText(`NXT-${userId.slice(0, 8).toUpperCase()}`);
+        setCopiedId(true);
+        setTimeout(() => setCopiedId(false), 2000);
+    };
 
     return (
-        <div style={{ padding: '40px 24px', maxWidth: '1100px', margin: '0 auto', color: '#fff' }}>
+        <div style={{ padding: '40px 24px', maxWidth: '1150px', margin: '0 auto', color: '#fff' }}>
             {/* User Hero Banner */}
-            <div style={{
-                padding: '32px',
-                background: 'linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(112, 0, 255, 0.3))',
-                border: '1px solid rgba(0, 255, 204, 0.3)',
-                borderRadius: '24px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                marginBottom: '32px',
-                boxShadow: '0 20px 50px rgba(0,0,0,0.6)'
-            }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
+            <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                style={{
+                    padding: '32px',
+                    background: 'linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(112, 0, 255, 0.3))',
+                    border: '1px solid rgba(0, 255, 204, 0.4)',
+                    borderRadius: '24px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    flexWrap: 'wrap',
+                    gap: '24px',
+                    marginBottom: '32px',
+                    boxShadow: '0 20px 50px rgba(0,0,0,0.8), 0 0 30px rgba(0,255,204,0.15)'
+                }}
+            >
+                <div style={{ display: 'flex', alignItems: 'center', gap: '24px' }}>
+                    {/* Avatar & Level Tag */}
                     <div style={{ position: 'relative' }}>
                         <img
-                            src="https://images.unsplash.com/photo-1566492031773-4f4e44671857?w=150&auto=format&fit=crop&q=80"
+                            src={avatarUrl}
                             alt="Profile Avatar"
-                            style={{ width: '84px', height: '84px', borderRadius: '50%', border: '3px solid #00ffcc', objectFit: 'cover' }}
+                            style={{ width: '96px', height: '96px', borderRadius: '50%', border: '3px solid #00ffcc', objectFit: 'cover', boxShadow: '0 0 20px rgba(0,255,204,0.4)' }}
                         />
                         <span style={{
                             position: 'absolute',
@@ -42,21 +80,43 @@ const ProfileDashboard = () => {
                             background: '#00ffcc',
                             color: '#0f172a',
                             fontWeight: '900',
-                            fontSize: '0.75rem',
-                            padding: '2px 8px',
-                            borderRadius: '10px'
+                            fontSize: '0.78rem',
+                            padding: '3px 10px',
+                            borderRadius: '12px',
+                            fontFamily: 'Orbitron, sans-serif'
                         }}>
                             LVL {rewards.level || 3}
                         </span>
                     </div>
+
                     <div>
-                        <h2 style={{ margin: 0, fontSize: '1.8rem', fontFamily: 'Orbitron, sans-serif', color: '#fff' }}>ProGamerX</h2>
-                        <span style={{ color: '#aaa', fontSize: '0.85rem' }}>VIP Tier • Joined Jan 2026</span>
-                        <div style={{ display: 'flex', gap: '16px', marginTop: '10px' }}>
-                            <span style={{ color: '#00ffcc', fontWeight: '700', fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                            <h2 style={{ margin: 0, fontSize: '2rem', fontFamily: 'Orbitron, sans-serif', color: '#fff' }}>{displayName}</h2>
+                            <button
+                                onClick={() => setIsEditing(!isEditing)}
+                                style={{ background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.15)', color: '#00ffcc', padding: '6px', borderRadius: '8px', cursor: 'pointer' }}
+                            >
+                                <Edit3 size={16} />
+                            </button>
+                        </div>
+
+                        {/* User Identifier Tag */}
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '4px' }}>
+                            <span style={{ color: '#aaa', fontSize: '0.85rem' }}>{userEmail}</span>
+                            <span style={{ color: '#64748b' }}>•</span>
+                            <button
+                                onClick={handleCopyId}
+                                style={{ background: 'rgba(0,255,204,0.1)', border: '1px solid rgba(0,255,204,0.3)', color: '#00ffcc', padding: '2px 8px', borderRadius: '6px', fontSize: '0.72rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px' }}
+                            >
+                                <Key size={12} /> NXT-{userId.slice(0, 8).toUpperCase()} {copiedId ? '✓ Copied' : <Copy size={10} />}
+                            </button>
+                        </div>
+
+                        <div style={{ display: 'flex', gap: '18px', marginTop: '12px' }}>
+                            <span style={{ color: '#00ffcc', fontWeight: '700', fontSize: '0.92rem', display: 'flex', alignItems: 'center', gap: '6px' }}>
                                 <Coins size={18} /> {rewards.coins || 450} NXT Coins
                             </span>
-                            <span style={{ color: '#d8b4fe', fontWeight: '700', fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                            <span style={{ color: '#d8b4fe', fontWeight: '700', fontSize: '0.92rem', display: 'flex', alignItems: 'center', gap: '6px' }}>
                                 <Zap size={18} /> {rewards.xp || 1250} XP
                             </span>
                         </div>
@@ -64,18 +124,51 @@ const ProfileDashboard = () => {
                 </div>
 
                 {/* Level Progress Bar */}
-                <div style={{ width: '220px' }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.78rem', color: '#aaa', marginBottom: '6px' }}>
+                <div style={{ minWidth: '220px' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8rem', color: '#aaa', marginBottom: '6px' }}>
                         <span>Level {rewards.level || 3} Progress</span>
                         <span>{rewards.xp % 500} / 500 XP</span>
                     </div>
-                    <div style={{ width: '100%', height: '10px', background: 'rgba(255,255,255,0.1)', borderRadius: '5px', overflow: 'hidden' }}>
+                    <div style={{ width: '100%', height: '12px', background: 'rgba(255,255,255,0.1)', borderRadius: '6px', overflow: 'hidden' }}>
                         <div style={{ width: `${((rewards.xp % 500) / 500) * 100}%`, height: '100%', background: 'linear-gradient(90deg, #7000ff, #00ffff)' }} />
                     </div>
                 </div>
-            </div>
+            </motion.div>
 
-            {/* Tabs */}
+            {/* Profile Edit Drawer */}
+            {isEditing && (
+                <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} style={{ padding: '20px', background: 'rgba(15, 23, 42, 0.9)', borderRadius: '16px', border: '1px solid rgba(0, 255, 204, 0.3)', marginBottom: '32px' }}>
+                    <h4 style={{ color: '#00ffcc', margin: '0 0 12px 0' }}>Edit Gamer Profile</h4>
+                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', marginBottom: '16px' }}>
+                        <div>
+                            <label style={{ display: 'block', color: '#aaa', fontSize: '0.8rem', marginBottom: '4px' }}>Gamer Handle:</label>
+                            <input
+                                type="text"
+                                value={displayName}
+                                onChange={(e) => setDisplayName(e.target.value)}
+                                style={{ width: '100%', padding: '10px', borderRadius: '8px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.15)', color: '#fff', outline: 'none' }}
+                            />
+                        </div>
+                        <div>
+                            <label style={{ display: 'block', color: '#aaa', fontSize: '0.8rem', marginBottom: '4px' }}>Avatar Image URL:</label>
+                            <input
+                                type="text"
+                                value={avatarUrl}
+                                onChange={(e) => setAvatarUrl(e.target.value)}
+                                style={{ width: '100%', padding: '10px', borderRadius: '8px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.15)', color: '#fff', outline: 'none' }}
+                            />
+                        </div>
+                    </div>
+                    <button
+                        onClick={handleSaveProfile}
+                        style={{ padding: '10px 20px', borderRadius: '10px', background: 'linear-gradient(135deg, #00ffff, #7000ff)', border: 'none', color: '#0f172a', fontWeight: '900', cursor: 'pointer' }}
+                    >
+                        Save Changes
+                    </button>
+                </motion.div>
+            )}
+
+            {/* Navigation Tabs */}
             <div style={{ display: 'flex', gap: '12px', marginBottom: '24px', borderBottom: '1px solid rgba(255,255,255,0.1)', paddingBottom: '12px' }}>
                 <button
                     onClick={() => setActiveTab('badges')}
