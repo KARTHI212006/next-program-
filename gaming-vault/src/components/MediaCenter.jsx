@@ -118,6 +118,8 @@ const MediaCenter = ({ game, onBuyClick, onWishlistToggle, isWishlisted }) => {
                                     style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', border: 'none' }}
                                     src={`https://www.youtube.com/embed/${currentVid.youtubeId}?autoplay=0&rel=0`}
                                     title={currentVid.title}
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                    referrerPolicy="strict-origin-when-cross-origin"
                                     allowFullScreen
                                 />
                             </div>
