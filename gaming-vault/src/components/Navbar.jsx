@@ -1,14 +1,21 @@
 import React, { useState, useEffect } from 'react';
 import { NavLink, Link, useNavigate } from 'react-router-dom';
-import { Search, User, Gamepad2, LayoutGrid, Users, LogOut, Settings, Heart, Zap, Info, Mail, LogIn, UserPlus } from 'lucide-react';
+import { Search, User, Gamepad2, LayoutGrid, Users, LogOut, Settings, Heart, Zap, Mail, LogIn, UserPlus, Menu, X, ChevronDown, Bell, Shield, Gift, ArrowLeftRight, Tv, BarChart3, Coins, Award } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { signOut } from '../services/authService';
+import { getUserRewards } from '../services/rewardService';
+import VoiceSearch from './VoiceSearch';
+import LuckySpinModal from './LuckySpinModal';
+import { motion, AnimatePresence } from 'framer-motion';
 import '../styles/glass.css';
 
 const Navbar = () => {
     const [searchTerm, setSearchTerm] = useState('');
     const [isScrolled, setIsScrolled] = useState(false);
     const [showProfileMenu, setShowProfileMenu] = useState(false);
+    const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+    const [showSpinModal, setShowSpinModal] = useState(false);
+    const [rewards, setRewards] = useState(getUserRewards());
     const { user } = useAuth();
     const navigate = useNavigate();
 
@@ -16,8 +23,15 @@ const Navbar = () => {
         const handleScroll = () => {
             setIsScrolled(window.scrollY > 20);
         };
+        const updateRewards = () => setRewards(getUserRewards());
+
         window.addEventListener('scroll', handleScroll);
-        return () => window.removeEventListener('scroll', handleScroll);
+        window.addEventListener('user-rewards-updated', updateRewards);
+
+        return () => {
+            window.removeEventListener('scroll', handleScroll);
+            window.removeEventListener('user-rewards-updated', updateRewards);
+        };
     }, []);
 
     const handleSearch = (e) => {
@@ -27,217 +41,207 @@ const Navbar = () => {
         }
     };
 
+    const handleVoiceSearchResult = (text) => {
+        setSearchTerm(text);
+        navigate(`/?q=${encodeURIComponent(text)}`);
+    };
+
+    const handleLogout = async () => {
+        await signOut();
+        navigate('/login');
+    };
+
+    const toggleSidebar = () => setIsSidebarOpen(!isSidebarOpen);
+
     return (
-        <nav className={`glass-panel site-nav ${isScrolled ? 'scrolled' : ''}`}>
-            <div className="nav-left">
-                <Link to="/" style={{ textDecoration: 'none' }}>
-                    <h1 className="gradient-text navbar-title" style={{ fontSize: '1.4rem', fontWeight: '900', letterSpacing: '0.5px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                        <Gamepad2 size={24} color="#00ffff" />
-                        GAME VAULT
-                    </h1>
-                </Link>
+        <>
+            {/* Sidebar Navigation */}
+            <aside className={`sidebar ${isSidebarOpen ? 'open' : ''}`}>
+                <div className="sidebar-logo">
+                    <Link to="/" onClick={() => setIsSidebarOpen(false)} style={{ textDecoration: 'none' }}>
+                        <h1 className="gradient-text navbar-title" style={{ fontSize: '1.4rem', fontWeight: '900', letterSpacing: '0.5px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                            <Gamepad2 size={28} color="#00ffff" />
+                            VAULT
+                        </h1>
+                    </Link>
+                </div>
 
-                <div style={{ display: 'flex', gap: '14px', alignItems: 'center', paddingLeft: '6px', marginTop: '2px' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '4px 10px', background: 'rgba(112, 0, 255, 0.15)', borderRadius: '20px', border: '1px solid rgba(112, 0, 255, 0.3)', animation: 'subtleGlow 3s ease-in-out infinite' }}>
-                        <span style={{ fontSize: '0.8rem', fontWeight: '600', background: 'linear-gradient(135deg, #00ffff, #7000ff)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>50+</span>
-                        <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>Games</span>
+                <nav className="sidebar-nav">
+                    <NavLink to="/" end className={({ isActive }) => isActive ? "sidebar-link active" : "sidebar-link"} onClick={() => setIsSidebarOpen(false)}>
+                        <LayoutGrid size={20} /> Store
+                    </NavLink>
+                    <NavLink to="/library" className={({ isActive }) => isActive ? "sidebar-link active" : "sidebar-link"} onClick={() => setIsSidebarOpen(false)}>
+                        <Gamepad2 size={20} /> Library
+                    </NavLink>
+                    <NavLink to="/wishlist" className={({ isActive }) => isActive ? "sidebar-link active" : "sidebar-link"} onClick={() => setIsSidebarOpen(false)}>
+                        <Heart size={20} /> Wishlist
+                    </NavLink>
+                    <NavLink to="/hot-deals" className={({ isActive }) => isActive ? "sidebar-link active" : "sidebar-link"} onClick={() => setIsSidebarOpen(false)}>
+                        <Zap size={20} /> Hot Deals
+                    </NavLink>
+                    <NavLink to="/compare" className={({ isActive }) => isActive ? "sidebar-link active" : "sidebar-link"} onClick={() => setIsSidebarOpen(false)}>
+                        <ArrowLeftRight size={20} /> Game Compare
+                    </NavLink>
+                    <NavLink to="/community" className={({ isActive }) => isActive ? "sidebar-link active" : "sidebar-link"} onClick={() => setIsSidebarOpen(false)}>
+                        <Users size={20} /> Community
+                    </NavLink>
+                    <NavLink to="/friends" className={({ isActive }) => isActive ? "sidebar-link active" : "sidebar-link"} onClick={() => setIsSidebarOpen(false)}>
+                        <UserPlus size={20} /> Friends & Squad
+                    </NavLink>
+                    <NavLink to="/streams" className={({ isActive }) => isActive ? "sidebar-link active" : "sidebar-link"} onClick={() => setIsSidebarOpen(false)}>
+                        <Tv size={20} /> Live Streams
+                    </NavLink>
+                    <NavLink to="/profile" className={({ isActive }) => isActive ? "sidebar-link active" : "sidebar-link"} onClick={() => setIsSidebarOpen(false)}>
+                        <Award size={20} /> Achievements
+                    </NavLink>
+                    <NavLink to="/admin" className={({ isActive }) => isActive ? "sidebar-link active" : "sidebar-link"} onClick={() => setIsSidebarOpen(false)}>
+                        <BarChart3 size={20} /> Admin Telemetry
+                    </NavLink>
+                </nav>
+
+                <div className="sidebar-footer">
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '10px', background: 'rgba(112, 0, 255, 0.1)', borderRadius: '12px', border: '1px solid rgba(112, 0, 255, 0.2)' }}>
+                        <div style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#00ff88', boxShadow: '0 0 10px #00ff88' }}></div>
+                        <span style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>NXT Engine Online</span>
                     </div>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '4px 10px', background: 'rgba(0, 255, 136, 0.15)', borderRadius: '20px', border: '1px solid rgba(0, 255, 136, 0.3)' }}>
-                        <span style={{ fontSize: '0.8rem', color: '#00ff88', fontWeight: '600' }}>●</span>
-                        <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>Live</span>
-                    </div>
                 </div>
+            </aside>
 
-                <div className="nav-links">
-                    <NavLink
-                        to="/"
-                        className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}
-                        style={({ isActive }) => ({
-                            color: isActive ? 'var(--primary-color)' : 'var(--text-secondary)',
-                            fontWeight: isActive ? 'bold' : 'normal',
-                            display: 'flex', alignItems: 'center', gap: '8px',
-                            textDecoration: 'none',
-                            fontSize: '1rem',
-                            transition: 'color 0.3s'
-                        })}
-                    >
-                        <LayoutGrid size={18} /> Store
-                    </NavLink>
+            {/* Top Header Bar */}
+            <header className={`top-header ${isScrolled ? 'scrolled' : ''}`}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '1.2rem' }}>
+                    <button className="mobile-menu-btn" onClick={toggleSidebar} style={{ display: 'none', color: 'white' }}>
+                        {isSidebarOpen ? <X size={24} /> : <Menu size={24} />}
+                    </button>
 
-                    <NavLink
-                        to="/library"
-                        className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}
-                        style={({ isActive }) => ({
-                            color: isActive ? 'var(--primary-color)' : 'var(--text-secondary)',
-                            fontWeight: isActive ? 'bold' : 'normal',
-                            display: 'flex', alignItems: 'center', gap: '8px',
-                            textDecoration: 'none',
-                            fontSize: '1rem',
-                            transition: 'color 0.3s'
-                        })}
-                    >
-                        <Gamepad2 size={18} /> Library
-                    </NavLink>
-
-                    <NavLink
-                        to="/community"
-                        className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}
-                        style={({ isActive }) => ({
-                            color: isActive ? 'var(--primary-color)' : 'var(--text-secondary)',
-                            fontWeight: isActive ? 'bold' : 'normal',
-                            display: 'flex', alignItems: 'center', gap: '8px',
-                            textDecoration: 'none',
-                            fontSize: '1rem',
-                            transition: 'color 0.3s'
-                        })}
-                    >
-                        <Users size={18} /> Community
-                    </NavLink>
-
-                    <NavLink
-                        to="/contact"
-                        className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}
-                        style={({ isActive }) => ({
-                            color: isActive ? 'var(--primary-color)' : 'var(--text-secondary)',
-                            fontWeight: isActive ? 'bold' : 'normal',
-                            display: 'flex', alignItems: 'center', gap: '8px',
-                            textDecoration: 'none',
-                            fontSize: '1rem',
-                            transition: 'color 0.3s'
-                        })}
-                    >
-                        <Mail size={18} /> Support
-                    </NavLink>
-
-                    <NavLink
-                        to="/hot-deals"
-                        className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}
-                        style={({ isActive }) => ({
-                            color: isActive ? 'var(--primary-color)' : 'var(--text-secondary)',
-                            fontWeight: isActive ? 'bold' : 'normal',
-                            display: 'flex', alignItems: 'center', gap: '8px',
-                            textDecoration: 'none',
-                            fontSize: '1rem',
-                            transition: 'color 0.3s',
-                            filter: 'drop-shadow(0 0 4px rgba(112, 0, 255, 0.4))'
-                        })}
-                    >
-                        <Zap size={18} /> Hot Deals
-                    </NavLink>
-
-                    <NavLink
-                        to="/wishlist"
-                        className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}
-                        style={({ isActive }) => ({
-                            color: isActive ? 'var(--primary-color)' : 'var(--text-secondary)',
-                            fontWeight: isActive ? 'bold' : 'normal',
-                            display: 'flex', alignItems: 'center', gap: '8px',
-                            textDecoration: 'none',
-                            fontSize: '1rem',
-                            transition: 'color 0.3s'
-                        })}
-                    >
-                        <Heart size={18} /> Wishlist
-                    </NavLink>
-                </div>
-            </div>
-            <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'center' }}>
-                <div className="search-box glass-panel">
-                    <Search size={18} style={{ marginRight: '0.5rem', color: 'var(--text-secondary)' }} />
-                    <input
-                        type="text"
-                        placeholder="Search games..."
-                        value={searchTerm}
-                        onChange={(e) => setSearchTerm(e.target.value)}
-                        onKeyDown={handleSearch}
-                        style={{
-                            background: 'transparent',
-                            border: 'none',
-                            color: 'white',
-                            outline: 'none',
-                            width: '200px',
-                            fontFamily: 'inherit'
-                        }}
-                    />
-                </div>
-
-                {user ? (
-                    <div style={{ position: 'relative' }}>
-                        <div
-                            onClick={() => setShowProfileMenu(!showProfileMenu)}
-                            className="profile-pill"
-                        >
-                            <img
-                                src={user.user_metadata?.avatar_url || `https://ui-avatars.com/api/?name=${user.email}&background=0D8ABC&color=fff`}
-                                alt="Avatar"
-                                style={{ width: '35px', height: '35px', borderRadius: '50%' }}
+                    {/* Search & Voice Search */}
+                    <div className="header-search" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        <div className={`search-box ${searchTerm ? 'active' : ''}`}>
+                            <Search size={18} className="search-icon" />
+                            <input
+                                type="text"
+                                placeholder="Search games, genres, creators..."
+                                value={searchTerm}
+                                onChange={(e) => setSearchTerm(e.target.value)}
+                                onKeyDown={handleSearch}
                             />
-                            <span style={{ fontSize: '0.9rem', fontWeight: 'bold' }}>
-                                {user.user_metadata?.full_name || user.email.split('@')[0]}
-                            </span>
                         </div>
+                        <VoiceSearch onSearch={handleVoiceSearchResult} />
+                    </div>
+                </div>
 
-                        {showProfileMenu && (
-                            <div className="profile-menu glass-panel">
-                                <div style={{ borderBottom: '1px solid rgba(255,255,255,0.1)', paddingBottom: '0.5rem', marginBottom: '0.5rem' }}>
-                                    <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>Signed in as</div>
-                                    <div style={{ fontWeight: 'bold', overflow: 'hidden', textOverflow: 'ellipsis' }}>{user.email}</div>
+                <div className="header-actions" style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                    {/* Lucky Spin Wheel Button */}
+                    <button
+                        onClick={() => setShowSpinModal(true)}
+                        style={{
+                            background: 'linear-gradient(135deg, rgba(255,0,128,0.2), rgba(0,255,204,0.2))',
+                            border: '1px solid #ff0080',
+                            borderRadius: '20px',
+                            padding: '6px 14px',
+                            color: '#fff',
+                            fontWeight: '700',
+                            fontSize: '0.8rem',
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: '6px',
+                            cursor: 'pointer',
+                            boxShadow: '0 0 15px rgba(255,0,128,0.3)'
+                        }}
+                    >
+                        <Gift size={16} color="#ff0080" /> Lucky Spin
+                    </button>
+
+                    {/* Coins Counter Pill */}
+                    <div
+                        onClick={() => navigate('/profile')}
+                        style={{
+                            background: 'rgba(0, 255, 204, 0.1)',
+                            border: '1px solid rgba(0, 255, 204, 0.3)',
+                            borderRadius: '20px',
+                            padding: '6px 12px',
+                            color: '#00ffcc',
+                            fontWeight: '900',
+                            fontSize: '0.82rem',
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: '6px',
+                            cursor: 'pointer'
+                        }}
+                    >
+                        <Coins size={16} /> {rewards.coins || 450} Coins
+                    </div>
+
+                    {user ? (
+                        <div style={{ position: 'relative' }}>
+                            <motion.div
+                                onClick={() => setShowProfileMenu(!showProfileMenu)}
+                                className="profile-pill-premium"
+                                whileHover={{ scale: 1.02 }}
+                                whileTap={{ scale: 0.98 }}
+                            >
+                                <div className="avatar-container">
+                                    <img
+                                        src={user.user_metadata?.avatar_url || `https://ui-avatars.com/api/?name=${user.user_metadata?.username || user.username || 'User'}&background=0D8ABC&color=fff`}
+                                        alt="Avatar"
+                                    />
+                                    <div className="online-indicator"></div>
                                 </div>
-                                <button style={{ background: 'none', border: 'none', color: 'white', display: 'flex', alignItems: 'center', gap: '10px', padding: '0.5rem', cursor: 'pointer', textAlign: 'left', borderRadius: '8px' }}>
-                                    <User size={16} /> Profile
-                                </button>
-                                <button style={{ background: 'none', border: 'none', color: 'white', display: 'flex', alignItems: 'center', gap: '10px', padding: '0.5rem', cursor: 'pointer', textAlign: 'left', borderRadius: '8px' }}>
-                                    <Settings size={16} /> Settings
-                                </button>
-                                <button
-                                    onClick={handleLogout}
-                                    style={{ background: 'rgba(255,0,0,0.1)', border: 'none', color: '#ff6b6b', display: 'flex', alignItems: 'center', gap: '10px', padding: '0.5rem', cursor: 'pointer', textAlign: 'left', borderRadius: '8px', marginTop: '0.5rem' }}
-                                >
-                                    <LogOut size={16} /> Sign Out
-                                </button>
-                            </div>
-                        )}
-                    </div>
-                ) : (
-                    <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'center' }}>
-                        <NavLink
-                            to="/login"
-                            className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}
-                            style={({ isActive }) => ({
-                                color: isActive ? 'var(--primary-color)' : 'var(--text-secondary)',
-                                fontWeight: isActive ? 'bold' : 'normal',
-                                display: 'flex', alignItems: 'center', gap: '8px',
-                                textDecoration: 'none',
-                                fontSize: '1rem',
-                                transition: 'color 0.3s'
-                            })}
-                        >
-                            <LogIn size={18} /> Login
-                        </NavLink>
+                                <div className="user-info-brief user-name-header">
+                                    <span className="user-displayName">
+                                        {user.user_metadata?.username || user.username || 'ProGamerX'}
+                                    </span>
+                                    <span className="user-status-text">LVL {rewards.level || 3}</span>
+                                </div>
+                                <ChevronDown size={16} className={`chevron-icon ${showProfileMenu ? 'rotate' : ''}`} />
+                            </motion.div>
 
-                        <NavLink
-                            to="/register"
-                            className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}
-                            style={({ isActive }) => ({
-                                color: isActive ? '#fff' : '#fff',
-                                fontWeight: isActive ? 'bold' : 'normal',
-                                display: 'flex', alignItems: 'center', gap: '8px',
-                                textDecoration: 'none',
-                                fontSize: '1rem',
-                                padding: '8px 16px',
-                                background: 'linear-gradient(135deg, var(--primary-color), var(--primary-color))',
-                                borderRadius: '8px',
-                                transition: 'all 0.3s',
-                                boxShadow: '0 0 15px rgba(112, 0, 255, 0.4)',
-                                border: '1px solid rgba(112, 0, 255, 0.6)'
-                            })}
-                        >
-                            <UserPlus size={18} /> Sign Up
-                        </NavLink>
-                    </div>
-                )}
-            </div>
-        </nav>
+                            <AnimatePresence>
+                                {showProfileMenu && (
+                                    <motion.div
+                                        className="profile-menu-premium glass-panel"
+                                        initial={{ opacity: 0, y: 10, scale: 0.95 }}
+                                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                                        exit={{ opacity: 0, y: 10, scale: 0.95 }}
+                                        transition={{ duration: 0.2, ease: "easeOut" }}
+                                    >
+                                        <div className="menu-header-premium">
+                                            <div className="user-details-large">
+                                                <div className="user-avatar-large">
+                                                    <img src={user.user_metadata?.avatar_url || `https://ui-avatars.com/api/?name=${user.user_metadata?.username || user.username || 'User'}&background=0D8ABC&color=fff`} alt="" />
+                                                </div>
+                                                <div className="user-text-large">
+                                                    <div className="user-name-large">{user.user_metadata?.username || user.username || 'User'}</div>
+                                                    <div className="user-email-large">{user.email}</div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div className="menu-sections-premium">
+                                            <div className="menu-section-label">ACCOUNT</div>
+                                            <button onClick={() => { navigate('/profile'); setShowProfileMenu(false); }} className="menu-item-premium"><User size={18} /> My Profile & Badges</button>
+                                            <button onClick={() => { navigate('/admin'); setShowProfileMenu(false); }} className="menu-item-premium"><BarChart3 size={18} /> Admin Telemetry</button>
+                                            <div className="menu-separator"></div>
+                                            <button onClick={handleLogout} className="menu-item-premium logout-premium">
+                                                <LogOut size={18} /> Sign Out
+                                            </button>
+                                        </div>
+                                    </motion.div>
+                                )}
+                            </AnimatePresence>
+                        </div>
+                    ) : (
+                        <div style={{ display: 'flex', gap: '0.8rem', alignItems: 'center' }}>
+                            <Link to="/login" className="login-link-premium">Login</Link>
+                            <Link to="/register" className="btn-primary signup-link-premium">Sign Up</Link>
+                        </div>
+                    )}
+                </div>
+            </header>
+
+            {/* Lucky Spin Modal Popup */}
+            <LuckySpinModal isOpen={showSpinModal} onClose={() => setShowSpinModal(false)} />
+        </>
     );
 };
 

@@ -1,0 +1,8 @@
+D:\NXT PROG\gaming-vault\test.js:408
+    return \`https://cdn.cloudflare.steamstatic.com/steam/apps/\${g.appid}/header.jpg\`;
+           ^
+
+SyntaxError: Invalid or unexpected token
+    at checkSyntax (node:internal/main/check_syntax:72:5)
+
+Node.js v24.12.0

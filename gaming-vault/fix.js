@@ -1,0 +1,9 @@
+const fs = require('fs');
+let content = fs.readFileSync('index.html', 'utf8');
+
+// The erroneous escapes: \` => ` and \${ => ${
+content = content.replace(/\\`/g, '`');
+content = content.replace(/\\\${/g, '${');
+
+fs.writeFileSync('index.html', content);
+console.log('Fixed file successfully.');

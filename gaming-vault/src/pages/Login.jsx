@@ -3,21 +3,24 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { signIn } from '../services/authService';
 import { Gamepad2, ArrowRight } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
 import '../styles/glass.css';
 
 const Login = () => {
-    const [email, setEmail] = useState('');
+    const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
     const navigate = useNavigate();
+    const { login } = useAuth();
 
     const handleSubmit = async (e) => {
         e.preventDefault();
         setLoading(true);
         setError('');
         try {
-            await signIn(email, password);
+            const data = await signIn(username, password);
+            login(data.user);
             navigate('/');
         } catch (err) {
             setError(err.message || 'Failed to login');
@@ -75,11 +78,11 @@ const Login = () => {
 
                 <form onSubmit={handleSubmit}>
                     <div style={{ marginBottom: '1.5rem' }}>
-                        <label style={{ display: 'block', color: 'var(--text-secondary)', marginBottom: '0.5rem', fontSize: '0.9rem' }}>Email</label>
+                        <label style={{ display: 'block', color: 'var(--text-secondary)', marginBottom: '0.5rem', fontSize: '0.9rem' }}>Username</label>
                         <input
-                            type="email"
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
+                            type="text"
+                            value={username}
+                            onChange={(e) => setUsername(e.target.value)}
                             required
                             style={{
                                 width: '100%',
@@ -91,7 +94,7 @@ const Login = () => {
                                 outline: 'none',
                                 fontSize: '1rem'
                             }}
-                            placeholder="agent@gamingvault.com"
+                            placeholder="GamerOne"
                         />
                     </div>
 
@@ -135,6 +138,8 @@ const Login = () => {
                             <>Login <ArrowRight size={18} /></>
                         )}
                     </button>
+
+
                 </form>
 
                 <div style={{ textAlign: 'center', marginTop: '1.5rem', fontSize: '0.9rem' }}>

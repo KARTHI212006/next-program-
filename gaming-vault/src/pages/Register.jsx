@@ -3,25 +3,25 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { signUp } from '../services/authService';
 import { Gamepad2, ArrowRight } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
 import '../styles/glass.css';
 
 const Register = () => {
-    const [name, setName] = useState('');
-    const [email, setEmail] = useState('');
+    const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
     const navigate = useNavigate();
+    const { login } = useAuth();
 
     const handleSubmit = async (e) => {
         e.preventDefault();
         setLoading(true);
         setError('');
         try {
-            await signUp(email, password, name);
-            // Supabase sometimes requires email verification, but we can redirect to login or check session
-            alert('Account created! Please check your email for verification link if prompted, or login.');
-            navigate('/login');
+            const data = await signUp(username, password);
+            login(data.user);
+            navigate('/');
         } catch (err) {
             setError(err.message || 'Failed to create account');
             setLoading(false);
@@ -81,8 +81,8 @@ const Register = () => {
                         <label style={{ display: 'block', color: 'var(--text-secondary)', marginBottom: '0.5rem', fontSize: '0.9rem' }}>Username</label>
                         <input
                             type="text"
-                            value={name}
-                            onChange={(e) => setName(e.target.value)}
+                            value={username}
+                            onChange={(e) => setUsername(e.target.value)}
                             required
                             style={{
                                 width: '100%',
@@ -95,27 +95,6 @@ const Register = () => {
                                 fontSize: '1rem'
                             }}
                             placeholder="GamerOne"
-                        />
-                    </div>
-
-                    <div style={{ marginBottom: '1.5rem' }}>
-                        <label style={{ display: 'block', color: 'var(--text-secondary)', marginBottom: '0.5rem', fontSize: '0.9rem' }}>Email</label>
-                        <input
-                            type="email"
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
-                            required
-                            style={{
-                                width: '100%',
-                                padding: '0.8rem',
-                                background: 'rgba(255,255,255,0.05)',
-                                border: '1px solid rgba(255,255,255,0.1)',
-                                borderRadius: '8px',
-                                color: 'white',
-                                outline: 'none',
-                                fontSize: '1rem'
-                            }}
-                            placeholder="agent@gamingvault.com"
                         />
                     </div>
 

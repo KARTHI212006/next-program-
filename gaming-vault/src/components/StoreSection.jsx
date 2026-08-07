@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import GameCard from './GameCard';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Search, Filter, SlidersHorizontal, ChevronDown } from 'lucide-react';
 
 const games = [
     { id: 1, title: 'Neon Racer', price: 19.99, discount: 20, image: 'https://images.unsplash.com/photo-1552820728-8b83bb6b773f?ixlib=rb-1.2.1&auto=format&fit=crop&w=900&q=60' },
@@ -20,11 +22,7 @@ const StoreSection = ({ onSelectGame, onAddToCart, searchQuery, filterPrice }) =
     const filter = localFilter || filterPrice;
 
     const filteredGames = games.filter(game => {
-        // Search filter
-        if (search && !game.title.toLowerCase().includes(search.toLowerCase())) {
-            return false;
-        }
-        // Price filter
+        if (search && !game.title.toLowerCase().includes(search.toLowerCase())) return false;
         if (filter === 'free' && game.price !== 0) return false;
         if (filter === 'paid' && game.price === 0) return false;
         if (filter === 'discount' && game.discount === 0) return false;
@@ -34,93 +32,231 @@ const StoreSection = ({ onSelectGame, onAddToCart, searchQuery, filterPrice }) =
     });
 
     return (
-        <section className="container" style={{ padding: '4rem 2rem' }}>
-            {/* Search and Filter Bar */}
-            <div style={{
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '1rem',
-                marginBottom: '2rem',
-                '@media (max-width: 768px)': {
-                    flexDirection: 'column'
-                }
-            }}>
-                <div style={{
-                    display: 'flex',
-                    gap: '1rem',
-                    flexWrap: 'wrap'
-                }}>
-                    <input
-                        type="text"
-                        placeholder="Search games..."
-                        value={localSearch}
-                        onChange={e => setLocalSearch(e.target.value)}
-                        style={{
-                            flex: 1,
-                            minWidth: '200px',
-                            padding: '0.75rem',
-                            borderRadius: '6px',
-                            background: 'var(--bg-tertiary)',
-                            border: '1px solid var(--glass-border)',
-                            color: 'var(--text-primary)',
-                            fontSize: '1rem'
-                        }}
-                    />
-                    
-                    <select
-                        value={localFilter}
-                        onChange={e => setLocalFilter(e.target.value)}
-                        style={{
-                            padding: '0.75rem',
-                            borderRadius: '6px',
-                            background: 'var(--bg-tertiary)',
-                            border: '1px solid var(--glass-border)',
-                            color: 'var(--text-primary)',
-                            fontSize: '1rem',
-                            cursor: 'pointer'
-                        }}
+        <section className="container store-main-section">
+            {/* Header Area */}
+            <div className="store-header-glow">
+                <div className="store-title-area">
+                    <motion.h2
+                        initial={{ opacity: 0, x: -20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        className="section-title-premium"
                     >
-                        <option value="all">All Games</option>
-                        <option value="free">Free Games</option>
-                        <option value="paid">Paid Games</option>
-                        <option value="discount">On Discount</option>
-                        <option value="under20">Under $20</option>
-                        <option value="under50">Under $50</option>
-                    </select>
+                        Explore <span className="gradient-text">Vault Store</span>
+                    </motion.h2>
+                    <p className="section-subtitle">{filteredGames.length} Premium titles available</p>
                 </div>
-            </div>
 
-            {/* Results Count */}
-            <div style={{ marginBottom: '1.5rem', color: 'var(--text-secondary)' }}>
-                <p>{filteredGames.length} game(s) found</p>
+                {/* Search and Filter Row */}
+                <div className="store-controls-premium">
+                    <div className="search-wrapper-premium">
+                        <Search size={18} className="search-icon-store" />
+                        <input
+                            type="text"
+                            placeholder="Find your next adventure..."
+                            value={localSearch}
+                            onChange={e => setLocalSearch(e.target.value)}
+                        />
+                    </div>
+
+                    <div className="filter-wrapper-premium">
+                        <SlidersHorizontal size={18} className="filter-icon" />
+                        <select
+                            value={localFilter}
+                            onChange={e => setLocalFilter(e.target.value)}
+                        >
+                            <option value="all">Discover All</option>
+                            <option value="free">Free to Play</option>
+                            <option value="paid">Premium Paid</option>
+                            <option value="discount">Special Offers</option>
+                            <option value="under20">Under ₹1500</option>
+                            <option value="under50">Under ₹4000</option>
+                        </select>
+                        <ChevronDown size={16} className="select-chevron" />
+                    </div>
+                </div>
             </div>
 
             {/* Games Grid */}
-            <div style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))',
-                gap: '2rem'
-            }}>
-                {filteredGames.map(game => (
-                    <GameCard 
-                        key={game.id} 
-                        {...game}
-                        onSelectGame={onSelectGame}
-                    />
-                ))}
-            </div>
+            <motion.div
+                layout
+                className="games-grid-premium"
+            >
+                <AnimatePresence>
+                    {filteredGames.map(game => (
+                        <GameCard
+                            key={game.id}
+                            {...game}
+                            onSelectGame={onSelectGame}
+                        />
+                    ))}
+                </AnimatePresence>
+            </motion.div>
 
             {filteredGames.length === 0 && (
-                <div style={{
-                    textAlign: 'center',
-                    padding: '2rem',
-                    color: 'var(--text-secondary)'
-                }}>
-                    <p>No games found matching your search.</p>
-                </div>
+                <motion.div
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    className="no-results-premium"
+                >
+                    <div className="empty-icon">🎮</div>
+                    <h3>No Games Found</h3>
+                    <p>Try adjusting your search or filters to see more titles.</p>
+                    <button onClick={() => { setLocalSearch(''); setLocalFilter('all'); }} className="btn-glass">Reset Filters</button>
+                </motion.div>
             )}
+
+            <style>{`
+                .store-main-section {
+                    padding: 4rem 2rem;
+                    position: relative;
+                }
+
+                .store-header-glow {
+                    margin-bottom: 3rem;
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: flex-end;
+                    gap: 2rem;
+                    flex-wrap: wrap;
+                }
+
+                .section-title-premium {
+                    font-size: 2.5rem;
+                    font-weight: 800;
+                    margin-bottom: 0.5rem;
+                }
+
+                .section-subtitle {
+                    color: rgba(255, 255, 255, 0.4);
+                    font-size: 1rem;
+                }
+
+                .store-controls-premium {
+                    display: flex;
+                    gap: 1rem;
+                    flex: 1;
+                    max-width: 700px;
+                    justify-content: flex-end;
+                }
+
+                .search-wrapper-premium {
+                    position: relative;
+                    flex: 1;
+                    min-width: 250px;
+                }
+
+                .search-icon-store {
+                    position: absolute;
+                    left: 15px;
+                    top: 50%;
+                    transform: translateY(-50%);
+                    color: rgba(255, 255, 255, 0.3);
+                }
+
+                .search-wrapper-premium input {
+                    width: 100%;
+                    height: 50px;
+                    background: rgba(255, 255, 255, 0.03);
+                    border: 1px solid rgba(255, 255, 255, 0.08);
+                    border-radius: 15px;
+                    padding: 0 15px 0 45px;
+                    color: white;
+                    font-size: 0.95rem;
+                    transition: all 0.3s ease;
+                    backdrop-filter: blur(10px);
+                }
+
+                .search-wrapper-premium input:focus {
+                    background: rgba(255, 255, 255, 0.06);
+                    border-color: var(--accent-primary);
+                    box-shadow: 0 0 25px rgba(0, 240, 255, 0.1);
+                    outline: none;
+                }
+
+                .filter-wrapper-premium {
+                    position: relative;
+                    min-width: 180px;
+                }
+
+                .filter-icon {
+                    position: absolute;
+                    left: 15px;
+                    top: 50%;
+                    transform: translateY(-50%);
+                    color: rgba(255, 255, 255, 0.3);
+                    pointer-events: none;
+                }
+
+                .select-chevron {
+                    position: absolute;
+                    right: 15px;
+                    top: 50%;
+                    transform: translateY(-50%);
+                    color: rgba(255, 255, 255, 0.3);
+                    pointer-events: none;
+                }
+
+                .filter-wrapper-premium select {
+                    width: 100%;
+                    height: 50px;
+                    background: rgba(255, 255, 255, 0.03);
+                    border: 1px solid rgba(255, 255, 255, 0.08);
+                    border-radius: 15px;
+                    padding: 0 40px;
+                    color: white;
+                    font-size: 0.95rem;
+                    appearance: none;
+                    cursor: pointer;
+                    transition: all 0.3s ease;
+                    backdrop-filter: blur(10px);
+                }
+
+                .filter-wrapper-premium select:focus {
+                    background: rgba(255, 255, 255, 0.06);
+                    border-color: var(--accent-primary);
+                    outline: none;
+                }
+
+                .games-grid-premium {
+                    display: grid;
+                    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                    gap: 2rem;
+                }
+
+                .no-results-premium {
+                    text-align: center;
+                    padding: 5rem 2rem;
+                    background: rgba(255, 255, 255, 0.02);
+                    border-radius: 30px;
+                    border: 1px dashed rgba(255, 255, 255, 0.1);
+                    margin-top: 2rem;
+                }
+
+                .empty-icon {
+                    font-size: 3rem;
+                    margin-bottom: 1rem;
+                    opacity: 0.5;
+                }
+
+                .no-results-premium h3 {
+                    font-size: 1.5rem;
+                    margin-bottom: 0.5rem;
+                }
+
+                .no-results-premium p {
+                    color: rgba(255, 255, 255, 0.4);
+                    margin-bottom: 2rem;
+                }
+
+                @media (max-width: 768px) {
+                    .store-header-glow { flex-direction: column; align-items: flex-start; }
+                    .store-controls-premium { width: 100%; flex-direction: column; }
+                    .search-wrapper-premium, .filter-wrapper-premium { width: 100%; }
+                }
+            `}</style>
         </section>
     );
 };
 
 export default StoreSection;
+

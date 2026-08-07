@@ -52,6 +52,12 @@ export const getGameById = async (id) => {
 };
 
 export const getLibrary = async () => {
+    let currentUser = null;
+
+    // Try to get current user for user-specific library key
+    const storedUser = localStorage.getItem('gaming-vault-current-user');
+    if (storedUser) currentUser = JSON.parse(storedUser);
+
     if (supabase) {
         const { data: { user } } = await supabase.auth.getUser();
         if (user) {
@@ -70,21 +76,27 @@ export const getLibrary = async () => {
         }
     }
 
-    // Fallback to local storage
-    const library = localStorage.getItem('gaming-vault-library');
+    // Fallback to local storage (user-specific or global)
+    const libKey = currentUser ? `gaming-vault-library-${currentUser.id}` : 'gaming-vault-library';
+    const library = localStorage.getItem(libKey);
     return library ? JSON.parse(library) : [];
 };
 
 export const addToLibrary = async (game) => {
+    let currentUser = null;
+    const storedUser = localStorage.getItem('gaming-vault-current-user');
+    if (storedUser) currentUser = JSON.parse(storedUser);
+
     // 1. Update Local Storage for immediate UI feedback (and offline support/dev)
     const library = await getLibrary();
     // Check if already in library (client-side check to avoid duplicates)
     if (!library.find(g => g.id === game.id)) {
         // Update Local Storage
-        const localLib = localStorage.getItem('gaming-vault-library');
+        const libKey = currentUser ? `gaming-vault-library-${currentUser.id}` : 'gaming-vault-library';
+        const localLib = localStorage.getItem(libKey);
         const parsedLib = localLib ? JSON.parse(localLib) : [];
         const updated = [...parsedLib, game];
-        localStorage.setItem('gaming-vault-library', JSON.stringify(updated));
+        localStorage.setItem(libKey, JSON.stringify(updated));
 
         // 2. Sync to Supabase
         if (supabase) {
@@ -105,12 +117,17 @@ export const addToLibrary = async (game) => {
 };
 
 export const removeFromLibrary = async (gameId) => {
+    let currentUser = null;
+    const storedUser = localStorage.getItem('gaming-vault-current-user');
+    if (storedUser) currentUser = JSON.parse(storedUser);
+
     // 1. Update Local Storage
-    const localLib = localStorage.getItem('gaming-vault-library');
+    const libKey = currentUser ? `gaming-vault-library-${currentUser.id}` : 'gaming-vault-library';
+    const localLib = localStorage.getItem(libKey);
     if (localLib) {
         const parsedLib = JSON.parse(localLib);
         const updated = parsedLib.filter(g => g.id !== gameId);
-        localStorage.setItem('gaming-vault-library', JSON.stringify(updated));
+        localStorage.setItem(libKey, JSON.stringify(updated));
     }
 
     // 2. Sync to Supabase
