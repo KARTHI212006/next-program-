@@ -4,6 +4,7 @@ import { getGameById, isInLibrary, addToLibrary } from '../services/gameService'
 import { REAL_GAMES } from '../data/gameData';
 import HardwareCheckerModal from '../components/HardwareCheckerModal';
 import CheckoutModal from '../components/CheckoutModal';
+import MediaCenter from '../components/MediaCenter';
 import { startDownload } from '../services/downloadService';
 import { Star, Heart, ShoppingCart, ArrowLeft, Check, Shield, Award, Play, X, Sparkles, Laptop, Download, ThumbsUp, MessageSquare, ExternalLink, Cpu } from 'lucide-react';
 import { motion } from 'framer-motion';
@@ -262,6 +263,9 @@ const GameDetails = () => {
                         </div>
                     </div>
                 </div>
+
+                {/* IGN & Steam Style Media Center */}
+                <MediaCenter game={game} onBuyClick={handleBuy} onWishlistToggle={handleWishlistToggle} isWishlisted={inWishlist} />
             </div>
 
             {/* Hardware Checker Modal */}
