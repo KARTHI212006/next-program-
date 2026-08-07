@@ -6,6 +6,7 @@ import { signOut } from '../services/authService';
 import { getUserRewards } from '../services/rewardService';
 import VoiceSearch from './VoiceSearch';
 import LuckySpinModal from './LuckySpinModal';
+import HardwareCheckerModal from './HardwareCheckerModal';
 import { motion, AnimatePresence } from 'framer-motion';
 import '../styles/glass.css';
 
@@ -15,6 +16,7 @@ const Navbar = () => {
     const [showProfileMenu, setShowProfileMenu] = useState(false);
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);
     const [showSpinModal, setShowSpinModal] = useState(false);
+    const [showHwChecker, setShowHwChecker] = useState(false);
     const [rewards, setRewards] = useState(getUserRewards());
     const { user } = useAuth();
     const navigate = useNavigate();
@@ -135,10 +137,10 @@ const Navbar = () => {
                     <button
                         onClick={() => setShowSpinModal(true)}
                         style={{
-                            background: 'linear-gradient(135deg, rgba(255,0,128,0.2), rgba(0,255,204,0.2))',
+                            background: 'linear-gradient(135deg, rgba(255,0,128,0.2), rgba(112,0,255,0.3))',
                             border: '1px solid #ff0080',
                             borderRadius: '20px',
-                            padding: '6px 14px',
+                            padding: '6px 12px',
                             color: '#fff',
                             fontWeight: '700',
                             fontSize: '0.8rem',
@@ -150,6 +152,25 @@ const Navbar = () => {
                         }}
                     >
                         <Gift size={16} color="#ff0080" /> Lucky Spin
+                    </button>
+
+                    <button
+                        onClick={() => setShowHwChecker(true)}
+                        style={{
+                            background: 'rgba(0, 255, 204, 0.1)',
+                            border: '1px solid #00ffcc',
+                            borderRadius: '20px',
+                            padding: '6px 12px',
+                            color: '#00ffcc',
+                            fontWeight: '700',
+                            fontSize: '0.8rem',
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: '6px',
+                            cursor: 'pointer'
+                        }}
+                    >
+                        <Shield size={16} /> PC Check
                     </button>
 
                     {/* Coins Counter Pill */}
@@ -239,8 +260,9 @@ const Navbar = () => {
                 </div>
             </header>
 
-            {/* Lucky Spin Modal Popup */}
+            {/* Modals */}
             <LuckySpinModal isOpen={showSpinModal} onClose={() => setShowSpinModal(false)} />
+            <HardwareCheckerModal isOpen={showHwChecker} onClose={() => setShowHwChecker(false)} />
         </>
     );
 };
