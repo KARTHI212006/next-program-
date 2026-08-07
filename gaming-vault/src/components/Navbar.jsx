@@ -25,7 +25,7 @@ const Navbar = () => {
         };
         const updateRewards = () => setRewards(getUserRewards());
 
-        window.addEventListener('scroll', handleScroll);
+        window.addEventListener('scroll', handleScroll, { passive: true });
         window.addEventListener('user-rewards-updated', updateRewards);
 
         return () => {
