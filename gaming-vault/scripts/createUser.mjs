@@ -2,11 +2,13 @@ import 'dotenv/config';
 import { createClient } from '@supabase/supabase-js';
 
 const SUPABASE_URL = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL;
-const SERVICE_ROLE = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.VITE_SUPABASE_SERVICE_ROLE_KEY;
+// The service-role key bypasses Row Level Security. Never give it a VITE_ prefix:
+// Vite embeds VITE_* variables in the browser bundle. Use it only in server-side scripts like this one.
+const SERVICE_ROLE = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
 if (!SUPABASE_URL || !SERVICE_ROLE) {
   console.error('Missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY in environment.');
-  console.error('Create a .env file with SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY.');
+  console.error('Set them in a local, Git-ignored .env file or in your shell. Never commit them.');
   process.exit(1);
 }
 

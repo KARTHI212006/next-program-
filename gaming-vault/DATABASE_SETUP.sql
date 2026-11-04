@@ -138,6 +138,9 @@ CREATE POLICY "Users can view their own library"
   ON library_items FOR SELECT
   USING (auth.uid() = user_id);
 
+-- SECURITY NOTE: this demo has no real payments, so any signed-in user can add any game
+-- to their own library from the browser. For a real store, remove this policy and insert
+-- library rows only from trusted server-side code after a payment is verified.
 CREATE POLICY "Users can add to their own library"
   ON library_items FOR INSERT
   WITH CHECK (auth.uid() = user_id);
@@ -174,7 +177,8 @@ CREATE POLICY "Users can create their own reviews"
 
 CREATE POLICY "Users can update their own reviews"
   ON reviews FOR UPDATE
-  USING (auth.uid() = user_id);
+  USING (auth.uid() = user_id)
+  WITH CHECK (auth.uid() = user_id);
 
 CREATE POLICY "Users can delete their own reviews"
   ON reviews FOR DELETE
@@ -201,6 +205,21 @@ ALTER TABLE orders ENABLE ROW LEVEL SECURITY;
 CREATE POLICY "Users can view their own orders"
   ON orders FOR SELECT
   USING (auth.uid() = user_id);
+
+-- Enable RLS on order_items.
+-- Without this, anyone holding the public anon key could read or change every order item.
+-- Rows are visible only through orders the user owns. There are no client-side write
+-- policies: orders and order items must be created by trusted server-side code.
+ALTER TABLE order_items ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "Users can view their own order items"
+  ON order_items FOR SELECT
+  USING (
+    EXISTS (
+      SELECT 1 FROM orders o
+      WHERE o.id = order_items.order_id AND o.user_id = auth.uid()
+    )
+  );
 
 -- Enable RLS on games (public read access)
 ALTER TABLE games ENABLE ROW LEVEL SECURITY;
