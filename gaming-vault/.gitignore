@@ -12,6 +12,16 @@ dist
 dist-ssr
 *.local
 
+# Environment files (never commit secrets)
+.env
+.env.local
+.env.*.local
+.env*.local
+
+# Next.js build & cache
+next-app/.next
+next-app/out
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
