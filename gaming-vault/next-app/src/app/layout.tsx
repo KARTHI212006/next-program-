@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-import { AppShell } from "@/components/layout/AppShell";
 import "./globals.css";
 
 const inter = Inter({
@@ -9,9 +8,12 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "GameVault 2.0 | Digital PC Game Storefront",
+  title: {
+    default: "GameVault 2.0 | Digital PC Game Storefront",
+    template: "%s | GameVault 2.0",
+  },
   description:
-    "Next.js App Router storefront foundation for GameVault 2.0 with INR-first pricing and Supabase SSR.",
+    "Next.js App Router storefront for GameVault 2.0 with INR-first pricing, curated discovery, and Supabase SSR.",
 };
 
 export default function RootLayout({
@@ -21,8 +23,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark">
-      <body className={inter.className}>
-        <AppShell>{children}</AppShell>
+      <body className={`${inter.className} bg-vault-bg text-vault-text`}>
+        {children}
       </body>
     </html>
   );
