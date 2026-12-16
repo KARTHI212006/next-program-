@@ -15,9 +15,16 @@ import {
   Star,
 } from "lucide-react";
 import { ScreenshotGallery } from "@/components/games/ScreenshotGallery";
+import { BuyButton } from "@/components/commerce/BuyButton";
+import { GameReviewsSection } from "@/components/reviews/GameReviewsSection";
 import { WishlistButton } from "@/components/wishlist/WishlistButton";
 import { getCurrentUserOptional } from "@/lib/auth/server";
 import { formatInrFromPaise, getGameById } from "@/services/gameService";
+import { isGameOwnedByUser } from "@/services/libraryService";
+import {
+  listGameReviews,
+  type GameReviewListResult,
+} from "@/services/reviewService";
 import { isGameWishlisted } from "@/services/wishlistService";
 
 interface GameDetailPageProps {
@@ -112,14 +119,32 @@ export default async function GameDetailPage({ params }: GameDetailPageProps) {
   }
 
   const user = await getCurrentUserOptional();
-  let initialWishlisted = false;
-  if (user) {
-    try {
-      initialWishlisted = await isGameWishlisted(game.id);
-    } catch {
-      initialWishlisted = false;
-    }
-  }
+
+  const emptyReviews: GameReviewListResult = {
+    items: [],
+    viewerReview: null,
+    total: 0,
+    page: 1,
+    pageSize: 10,
+    totalPages: 0,
+    averageRating: 0,
+    verifiedCount: 0,
+  };
+
+  const [initialWishlisted, initialOwned, initialReviews] = await Promise.all([
+    user
+      ? isGameWishlisted(game.id).catch(() => false)
+      : Promise.resolve(false),
+    user
+      ? isGameOwnedByUser(game.id).catch(() => false)
+      : Promise.resolve(false),
+    listGameReviews(game.id, {
+      page: 1,
+      pageSize: 10,
+      sort: "recent",
+      viewerUserId: user?.id ?? null,
+    }).catch(() => emptyReviews),
+  ]);
 
   const heroBackdrop = game.media.backgroundImage ?? game.media.coverImage;
   const paragraphs = stripHtmlToParagraphs(
@@ -290,12 +315,21 @@ export default async function GameDetailPage({ params }: GameDetailPageProps) {
                 )}
               </div>
 
-              <WishlistButton
-                gameId={game.id}
-                initialWishlisted={initialWishlisted}
-                isAuthenticated={Boolean(user)}
-                redirectTo={`/games/${game.id}`}
-              />
+              <div className="flex flex-wrap items-center gap-3">
+                <BuyButton
+                  gameId={game.id}
+                  pricePaise={game.price.amountPaise}
+                  isFree={game.price.isFree}
+                  isOwned={initialOwned}
+                  isAuthenticated={Boolean(user)}
+                />
+                <WishlistButton
+                  gameId={game.id}
+                  initialWishlisted={initialWishlisted}
+                  isAuthenticated={Boolean(user)}
+                  redirectTo={`/games/${game.id}`}
+                />
+              </div>
             </div>
           </div>
         </section>
@@ -357,47 +391,12 @@ export default async function GameDetailPage({ params }: GameDetailPageProps) {
             </section>
 
             {/* Reviews */}
-            <section aria-labelledby="reviews-heading">
-              <h2
-                id="reviews-heading"
-                className="mb-4 text-xl font-semibold text-vault-text"
-              >
-                Community Reviews
-              </h2>
-              {game.reviews.length > 0 ? (
-                <div className="space-y-3">
-                  {game.reviews.map((review) => (
-                    <article
-                      key={review.id}
-                      className="rounded-xl border border-vault-border bg-vault-surface p-5"
-                    >
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="text-sm font-semibold text-vault-text">
-                          {review.author}
-                        </span>
-                        <div className="flex items-center gap-3 text-xs text-slate-400">
-                          <span className="inline-flex items-center gap-1 font-medium text-amber-400">
-                            <Star
-                              className="h-3.5 w-3.5 fill-amber-400"
-                              aria-hidden="true"
-                            />
-                            {review.rating}/5
-                          </span>
-                          <span>{review.date}</span>
-                        </div>
-                      </div>
-                      <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
-                        {review.text}
-                      </p>
-                    </article>
-                  ))}
-                </div>
-              ) : (
-                <div className="rounded-xl border border-vault-border bg-vault-surface p-6 text-sm text-slate-400">
-                  No community reviews available yet.
-                </div>
-              )}
-            </section>
+            <GameReviewsSection
+              gameId={game.id}
+              gameTitle={game.title}
+              currentUserId={user?.id ?? null}
+              initialData={initialReviews}
+            />
           </div>
 
           {/* Sidebar: External Store Links & System Requirements */}

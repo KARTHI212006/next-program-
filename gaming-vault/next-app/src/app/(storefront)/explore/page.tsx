@@ -105,8 +105,8 @@ export default async function ExplorePage({ searchParams }: ExplorePageProps) {
       ) : (
         <>
           <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {result.items.map((game) => (
-              <GameCard key={game.id} game={game} />
+            {result.items.map((game, index) => (
+              <GameCard key={game.id} game={game} priority={index < 4} />
             ))}
           </div>
 

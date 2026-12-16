@@ -29,7 +29,7 @@ export function GameCard({ game, priority = false }: GameCardProps) {
             src={game.media.coverImage}
             alt={game.title}
             fill
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+            sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, (max-width: 1279px) 33vw, 25vw"
             className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
             loading={priority ? undefined : "lazy"}
             priority={priority}
@@ -47,7 +47,7 @@ export function GameCard({ game, priority = false }: GameCardProps) {
         )}
 
         {hasDiscount && (
-          <span className="absolute top-2.5 right-2.5 rounded-md bg-crimson px-2 py-0.5 text-xs font-bold text-white">
+          <span className="absolute top-2.5 right-2.5 rounded-md bg-[#c81e2b] px-2 py-0.5 text-xs font-bold text-white">
             -{game.price.discountPercent}%
           </span>
         )}
@@ -89,7 +89,7 @@ export function GameCard({ game, priority = false }: GameCardProps) {
 
           <div className="flex items-baseline gap-2">
             {formattedOriginal && (
-              <span className="text-xs text-slate-500 line-through">
+              <span className="text-xs text-slate-400 line-through">
                 {formattedOriginal}
               </span>
             )}

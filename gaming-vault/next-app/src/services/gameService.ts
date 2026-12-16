@@ -60,9 +60,19 @@ const VALID_SORT_OPTIONS = new Set<SortOption>([
 
 const CATALOG: readonly Game[] = catalogData as Game[];
 
+const GAME_BY_ID = new Map<number, Game>(
+  CATALOG.map((game) => [game.id, game])
+);
+
 const GENRES_CACHE: string[] = Array.from(
   new Set(CATALOG.flatMap((game) => game.genre))
 ).sort((a, b) => a.localeCompare(b));
+
+const INR_FORMATTER = new Intl.NumberFormat("en-IN", {
+  style: "currency",
+  currency: "INR",
+  maximumFractionDigits: 0,
+});
 
 export function parsePriceFilter(value?: string | null): PriceFilter {
   if (value && VALID_PRICE_FILTERS.has(value as PriceFilter)) {
@@ -88,11 +98,7 @@ export function formatInrFromPaise(amountPaise: number): string {
   }
 
   const rupees = Math.round(amountPaise / 100);
-  return new Intl.NumberFormat("en-IN", {
-    style: "currency",
-    currency: "INR",
-    maximumFractionDigits: 0,
-  }).format(rupees);
+  return INR_FORMATTER.format(rupees);
 }
 
 function matchesSearch(game: Game, query: string): boolean {
@@ -137,7 +143,7 @@ function compareReleaseDateDesc(a: Game, b: Game): number {
   return b.id - a.id;
 }
 
-function sortGames(games: Game[], sort: SortOption): Game[] {
+function sortGames(games: readonly Game[], sort: SortOption): Game[] {
   const copy = [...games];
   switch (sort) {
     case "rating":
@@ -258,18 +264,35 @@ export async function queryCatalogGames(
   };
 }
 
+const FEATURED_GAMES_CACHE: readonly Game[] = CATALOG.filter(
+  (game) =>
+    Boolean(game.media.coverImage) && Boolean(game.media.backgroundImage)
+).sort(
+  (a, b) =>
+    b.rating * Math.log10(b.ratingCount + 10) -
+    a.rating * Math.log10(a.ratingCount + 10)
+);
+
+const POPULAR_GAMES_CACHE: readonly Game[] = sortGames(CATALOG, "popular");
+
+const RECENTLY_ADDED_GAMES_CACHE: readonly Game[] = sortGames(CATALOG, "newest");
+
 /**
  * Fetches a single game record by its canonical integer identifier.
  */
 export async function getGameById(id: number | string): Promise<Game | null> {
-  if (typeof id === "string" && !/^\d+$/.test(id)) {
+  if (typeof id === "string") {
+    if (!/^\d+$/.test(id)) {
+      return null;
+    }
+  } else if (typeof id !== "number" || !Number.isInteger(id) || id <= 0) {
     return null;
   }
   const numericId = typeof id === "number" ? id : Number(id);
-  if (!Number.isInteger(numericId) || numericId <= 0) {
+  if (!Number.isSafeInteger(numericId) || numericId <= 0) {
     return null;
   }
-  return CATALOG.find((game) => game.id === numericId) ?? null;
+  return GAME_BY_ID.get(numericId) ?? null;
 }
 
 /**
@@ -286,13 +309,9 @@ export async function getGameBySlug(slug: string): Promise<Game | null> {
  */
 export async function getGamesByIds(ids: number[]): Promise<Game[]> {
   if (!ids.length) return [];
-  const byId = new Map<number, Game>();
-  for (const game of CATALOG) {
-    byId.set(game.id, game);
-  }
   const results: Game[] = [];
   for (const id of ids) {
-    const game = byId.get(id);
+    const game = GAME_BY_ID.get(id);
     if (game) {
       results.push(game);
     }
@@ -306,17 +325,7 @@ export async function getGamesByIds(ids: number[]): Promise<Game[]> {
  */
 export async function getFeaturedGames(limit = 6): Promise<Game[]> {
   const safeLimit = Number.isFinite(limit) ? Math.max(1, Math.trunc(limit)) : 6;
-  return [...CATALOG]
-    .filter(
-      (game) =>
-        Boolean(game.media.coverImage) && Boolean(game.media.backgroundImage)
-    )
-    .sort(
-      (a, b) =>
-        b.rating * Math.log10(b.ratingCount + 10) -
-        a.rating * Math.log10(a.ratingCount + 10)
-    )
-    .slice(0, safeLimit);
+  return FEATURED_GAMES_CACHE.slice(0, safeLimit);
 }
 
 /**
@@ -324,7 +333,7 @@ export async function getFeaturedGames(limit = 6): Promise<Game[]> {
  */
 export async function getPopularGames(limit = 8): Promise<Game[]> {
   const safeLimit = Number.isFinite(limit) ? Math.max(1, Math.trunc(limit)) : 8;
-  return sortGames([...CATALOG], "popular").slice(0, safeLimit);
+  return POPULAR_GAMES_CACHE.slice(0, safeLimit);
 }
 
 /**
@@ -332,5 +341,5 @@ export async function getPopularGames(limit = 8): Promise<Game[]> {
  */
 export async function getRecentlyAddedGames(limit = 8): Promise<Game[]> {
   const safeLimit = Number.isFinite(limit) ? Math.max(1, Math.trunc(limit)) : 8;
-  return sortGames([...CATALOG], "newest").slice(0, safeLimit);
+  return RECENTLY_ADDED_GAMES_CACHE.slice(0, safeLimit);
 }

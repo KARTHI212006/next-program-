@@ -27,6 +27,7 @@ export function RevealSection({
 }: RevealSectionProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
+  const [isSettled, setIsSettled] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
@@ -34,12 +35,14 @@ export function RevealSection({
     if (mediaQuery.matches || typeof IntersectionObserver === "undefined") {
       setReducedMotion(true);
       setIsVisible(true);
+      setIsSettled(true);
       return;
     }
 
     const node = ref.current;
     if (!node) {
       setIsVisible(true);
+      setIsSettled(true);
       return;
     }
 
@@ -69,11 +72,24 @@ export function RevealSection({
   const Tag = as;
   const clampedDelay = reducedMotion ? 0 : Math.min(Math.max(delayMs, 0), 180);
 
+  useEffect(() => {
+    if (!isVisible || reducedMotion || isSettled) return;
+    const timer = window.setTimeout(() => {
+      setIsSettled(true);
+    }, 320 + clampedDelay);
+    return () => window.clearTimeout(timer);
+  }, [isVisible, reducedMotion, isSettled, clampedDelay]);
+
   return (
     <Tag
       ref={ref}
       id={id}
       aria-label={ariaLabel}
+      onTransitionEnd={(e) => {
+        if (e.target === e.currentTarget && isVisible) {
+          setIsSettled(true);
+        }
+      }}
       style={
         clampedDelay > 0 && !reducedMotion
           ? { transitionDelay: `${clampedDelay}ms` }
@@ -84,9 +100,10 @@ export function RevealSection({
         reducedMotion
           ? "opacity-100 translate-y-0"
           : "transition-[opacity,transform] duration-300 ease-out",
-        isVisible
-          ? "opacity-100 translate-y-0"
-          : "opacity-0 translate-y-3 will-change-[opacity,transform]",
+        isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3",
+        reducedMotion || isSettled
+          ? "will-change-auto"
+          : "will-change-[opacity,transform]",
         className,
       ]
         .filter(Boolean)

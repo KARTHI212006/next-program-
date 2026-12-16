@@ -90,12 +90,22 @@ export function AuthForm({
         </div>
 
         <div>
-          <label
-            htmlFor="password"
-            className="mb-1.5 block text-sm font-medium text-[#E5E7EB]"
-          >
-            Password
-          </label>
+          <div className="mb-1.5 flex items-center justify-between">
+            <label
+              htmlFor="password"
+              className="block text-sm font-medium text-[#E5E7EB]"
+            >
+              Password
+            </label>
+            {!isRegister ? (
+              <Link
+                href="/forgot-password"
+                className="text-xs font-medium text-[#7C9BFF] transition-colors hover:text-[#A5B8FF]"
+              >
+                Forgot password?
+              </Link>
+            ) : null}
+          </div>
           <input
             id="password"
             name="password"

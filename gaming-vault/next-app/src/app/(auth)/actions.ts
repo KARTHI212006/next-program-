@@ -199,3 +199,120 @@ export async function logoutAction(): Promise<void> {
   revalidatePath("/", "layout");
   redirect("/");
 }
+
+export async function forgotPasswordAction(
+  _prevState: AuthActionState,
+  formData: FormData
+): Promise<AuthActionState> {
+  if (!hasPublicSupabaseEnv()) {
+    return {
+      error:
+        "Password reset is currently unavailable. Configure Supabase environment variables to continue.",
+    };
+  }
+
+  const email = String(formData.get("email") ?? "").trim();
+  if (!email || !email.includes("@")) {
+    return { error: "Please enter a valid email address." };
+  }
+
+  try {
+    const origin = getRequestOrigin();
+    const redirectTo = `${origin}/auth/callback?next=${encodeURIComponent(
+      "/reset-password"
+    )}`;
+
+    const supabase = await createClient();
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo,
+    });
+
+    if (error) {
+      const msg = error.message?.toLowerCase() ?? "";
+      if (
+        error.status === 429 ||
+        msg.includes("rate limit") ||
+        msg.includes("too many")
+      ) {
+        return {
+          error:
+            "Too many password reset requests. Please wait a moment and try again.",
+        };
+      }
+      // Return generic message to prevent email enumeration.
+    }
+  } catch {
+    return {
+      error: "Unable to process password reset right now. Please try again later.",
+    };
+  }
+
+  return {
+    message:
+      "If an account exists for that email address, we have sent a password reset link.",
+  };
+}
+
+export async function resetPasswordAction(
+  _prevState: AuthActionState,
+  formData: FormData
+): Promise<AuthActionState> {
+  if (!hasPublicSupabaseEnv()) {
+    return {
+      error:
+        "Password reset is currently unavailable. Configure Supabase environment variables to continue.",
+    };
+  }
+
+  const password = String(formData.get("password") ?? "");
+  const confirmPassword = String(formData.get("confirmPassword") ?? "");
+
+  if (password.length < 8) {
+    return { error: "Password must be at least 8 characters long." };
+  }
+
+  if (password !== confirmPassword) {
+    return { error: "Passwords do not match." };
+  }
+
+  try {
+    const supabase = await createClient();
+    const {
+      data: { user },
+      error: userError,
+    } = await supabase.auth.getUser();
+
+    if (userError || !user) {
+      return {
+        error:
+          "Your password reset session has expired or is invalid. Please request a new reset link.",
+      };
+    }
+
+    const { error } = await supabase.auth.updateUser({ password });
+    if (error) {
+      const msg = error.message?.toLowerCase() ?? "";
+      if (msg.includes("same password") || msg.includes("different")) {
+        return {
+          error: "New password must be different from your current password.",
+        };
+      }
+      if (msg.includes("password")) {
+        return {
+          error:
+            "Password does not meet security requirements. Please choose a stronger password.",
+        };
+      }
+      return {
+        error: "Unable to update password right now. Please try again.",
+      };
+    }
+  } catch {
+    return {
+      error: "Unable to update password right now. Please try again later.",
+    };
+  }
+
+  revalidatePath("/", "layout");
+  redirect("/account?message=password_updated");
+}

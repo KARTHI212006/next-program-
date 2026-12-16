@@ -3,7 +3,14 @@ import { NextResponse, type NextRequest } from "next/server";
 import { hasPublicSupabaseEnv } from "@/lib/env";
 import { sanitizeRedirectPath } from "@/lib/auth/server";
 
-const PROTECTED_PREFIXES = ["/account", "/wishlist"];
+const PROTECTED_PREFIXES = [
+  "/account",
+  "/wishlist",
+  "/library",
+  "/orders",
+  "/checkout",
+  "/admin",
+];
 const AUTH_ROUTES = ["/login", "/register"];
 
 function isProtectedPath(pathname: string): boolean {
@@ -67,9 +74,38 @@ export async function updateSession(request: NextRequest) {
   );
 
   // Validate session with Supabase Auth server (never trust getSession alone).
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  // Wrap in try/catch so SDK or network errors fail closed on protected routes
+  // instead of crashing middleware with a 500 response.
+  let user = null;
+  let authUnavailable = false;
+  try {
+    const {
+      data: { user: verifiedUser },
+    } = await supabase.auth.getUser();
+    user = verifiedUser;
+  } catch {
+    authUnavailable = true;
+  }
+
+  if (authUnavailable) {
+    if (isProtectedPath(pathname)) {
+      const loginUrl = request.nextUrl.clone();
+      loginUrl.pathname = "/login";
+      loginUrl.search = "";
+      loginUrl.searchParams.set(
+        "redirectTo",
+        sanitizeRedirectPath(`${pathname}${search}`, "/account")
+      );
+      loginUrl.searchParams.set("error", "auth_unavailable");
+
+      const redirectResponse = NextResponse.redirect(loginUrl);
+      supabaseResponse.cookies.getAll().forEach((cookie) => {
+        redirectResponse.cookies.set(cookie);
+      });
+      return redirectResponse;
+    }
+    return supabaseResponse;
+  }
 
   if (!user && isProtectedPath(pathname)) {
     const loginUrl = request.nextUrl.clone();

@@ -4,12 +4,16 @@ import { Gamepad2 } from "lucide-react";
 const STORE_LINKS = [
   { label: "Home", href: "/" },
   { label: "Explore Games", href: "/explore" },
+  { label: "Community", href: "/community" },
+  { label: "AI Assistant", href: "/assistant" },
   { label: "Free to Play", href: "/explore?price=free" },
   { label: "On Sale", href: "/explore?price=discounted" },
 ] as const;
 
 const ACCOUNT_LINKS = [
+  { label: "Library", href: "/library" },
   { label: "Wishlist", href: "/wishlist" },
+  { label: "Notifications", href: "/notifications" },
   { label: "Account", href: "/account" },
   { label: "Sign In", href: "/login" },
   { label: "Create Account", href: "/register" },
@@ -23,7 +27,7 @@ export function Footer() {
           <div className="md:col-span-2">
             <Link
               href="/"
-              className="inline-flex items-center gap-2.5 text-lg font-bold tracking-tight text-vault-text"
+              className="inline-flex items-center gap-2.5 rounded-lg text-lg font-bold tracking-tight text-vault-text focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-electric-blue"
             >
               <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-electric-blue/40 bg-electric-blue/10 text-electric-blue">
                 <Gamepad2 className="h-4 w-4" aria-hidden="true" />
@@ -54,7 +58,7 @@ export function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-slate-400 transition-colors hover:text-electric-blue"
+                    className="rounded-sm text-slate-400 transition-colors hover:text-electric-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric-blue"
                   >
                     {link.label}
                   </Link>
@@ -72,7 +76,7 @@ export function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-slate-400 transition-colors hover:text-electric-blue"
+                    className="rounded-sm text-slate-400 transition-colors hover:text-electric-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric-blue"
                   >
                     {link.label}
                   </Link>

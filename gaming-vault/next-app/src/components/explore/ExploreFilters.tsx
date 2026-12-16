@@ -123,7 +123,7 @@ export function ExploreFilters({
 
   const hasActiveFilters =
     Boolean(initialSearch.trim()) ||
-    (Boolean(initialGenre) && initialGenre !== "all") ||
+    (Boolean(normalizedInitialGenre) && normalizedInitialGenre !== "all") ||
     initialPrice !== "all" ||
     initialSort !== "popular";
 
@@ -161,7 +161,7 @@ export function ExploreFilters({
               <button
                 type="button"
                 onClick={() => {
-                  if (debounceRef.current) clearTimeout(debounceRef.current);
+                  clearSearchDebounce();
                   setSearchValue("");
                   pushParams({ q: "" });
                 }}
